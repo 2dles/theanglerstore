@@ -5,6 +5,7 @@ import {
   discountSplitFor,
   getProduct,
   isSourced,
+  inStock,
   mergeLines,
 } from "@/lib/products";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
@@ -127,6 +128,18 @@ export async function POST(req: Request) {
     // Placeholder products with no supplier behind them can never be paid for,
     // no matter how the request reaches us. Belt and braces: the UI hides them
     // and removes the buy button, and this refuses them anyway.
+    // Temporarily out at the distributor. Same refusal, different reason and
+    // different wording, because "isn't available to order yet" is wrong for
+    // something we have shipped before and will ship again.
+    if (isSourced(product) && !inStock(product)) {
+      return NextResponse.json(
+        {
+          error: `${product.name} is out of stock at our distributor right now. Take it out of your cart and the rest will go through.`,
+        },
+        { status: 400 },
+      );
+    }
+
     if (!isSourced(product)) {
       return NextResponse.json(
         {

@@ -8,7 +8,7 @@ import {
   byCategory,
   isColorCanonical,
   categoryBySlug,
-  isSourced,
+  inStock,
 } from "@/lib/products";
 import { productImages } from "@/lib/product-schema";
 import { ProductCard } from "@/components/ProductCard";
@@ -95,7 +95,7 @@ export default async function CollectionPage({
             "@type": "Offer",
             priceCurrency: "USD",
             price: p.price.toFixed(2),
-            availability: isSourced(p)
+            availability: inStock(p)
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",
           },

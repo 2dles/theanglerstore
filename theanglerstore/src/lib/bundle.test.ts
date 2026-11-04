@@ -20,6 +20,8 @@
  */
 import {
   BUNDLES,
+  activeBundles,
+  bundleAvailable,
   type Bundle,
   type CartLine,
   allocateBundles,
@@ -176,6 +178,24 @@ for (const b of BUNDLES) {
 // rather than the one that happened to exist when they were written.
 // ─────────────────────────────────────────────────────────────────────────────
 for (const b of BUNDLES) {
+  // A kit whose anchor is out of stock is not on sale, so it must not pay a
+  // discount either. Asserting the live behaviour rather than skipping it:
+  // the discount path and the storefront have to agree about which kits
+  // exist, or a cart quietly earns money off a kit nobody can buy.
+  if (!bundleAvailable(b)) {
+    check(
+      `${b.id}: unavailable kit is not listed`,
+      activeBundles().some((x) => x.id === b.id),
+      false,
+    );
+    check(
+      `${b.id}: unavailable kit earns no discount`,
+      bundleDiscountAmount(oneOfEach(b)),
+      0,
+    );
+    continue;
+  }
+
   const base = oneOfEach(b);
   const value = perSet(b);
 

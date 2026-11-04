@@ -7,6 +7,7 @@ import {
   formatPrice,
   getProduct,
   isSourced,
+  inStock,
   brandOf,
   bundlePrice,
   bundlesContaining,
@@ -131,6 +132,7 @@ export default async function ProductPage({
   const water = waterOf(product);
   const walkthrough = getWalkthrough(product.key);
   const sourced = isSourced(product);
+  const stocked = inStock(product);
   const tideLink = tideLinkFor(product);
 
   // NOTE: no aggregateRating / review here, deliberately. Search Console asks
@@ -186,7 +188,7 @@ export default async function ProductPage({
       // December on all 233 products — a date we invented, describing a
       // commitment we never made. A missing field is better than a false one.
       itemCondition: "https://schema.org/NewCondition",
-      availability: sourced
+      availability: stocked
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       seller: { "@id": "https://theanglerstore.com/#org" },
@@ -326,7 +328,7 @@ export default async function ProductPage({
             {/* One line, not two. This used to print "In stock at our
                 distributor · ships in 3–7 business days" directly above
                 "Free shipping over $75 · ships in 3–7 business days". */}
-            {sourced ? (
+            {stocked ? (
               <p className="mt-3 flex items-center gap-2 text-sm text-teal">
                 <span
                   aria-hidden="true"
@@ -336,6 +338,14 @@ export default async function ProductPage({
                 {product.price >= FREE_SHIPPING_OVER
                   ? "ships free"
                   : `free shipping over $${FREE_SHIPPING_OVER}`}
+              </p>
+            ) : sourced ? (
+              <p className="mt-3 flex items-center gap-2 text-sm text-ink-dim">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-ink-faint"
+                />
+                Out of stock at our distributor
               </p>
             ) : (
               <p className="mt-2 text-sm text-ink-faint">
@@ -356,8 +366,31 @@ export default async function ProductPage({
             <p className="mt-6 leading-relaxed text-ink-dim">{product.blurb}</p>
 
             <div className="mt-7">
-              {sourced ? (
+              {stocked ? (
                 <AddToCart productKey={product.key} />
+              ) : sourced ? (
+                /* Real product, real price, our distributor simply has none.
+                   Deliberately not the "no supplier" copy below: this one is
+                   coming back, and telling someone we have not settled a
+                   supplier for a rod we have sold would be a lie. */
+                <div className="rounded-xl border border-line bg-card/60 p-4">
+                  <p className="font-semibold text-ink">
+                    Out of stock at our distributor
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-dim">
+                    This is a real product at a real price and we expect it
+                    back, but Burch has none on hand right now, so we
+                    won&rsquo;t take your money for it today. We check their
+                    inventory file every time they send one.{" "}
+                    <Link href="/contact" className="text-tide hover:text-teal">
+                      Tell us you want it
+                    </Link>{" "}
+                    and we&rsquo;ll let you know the day it returns.
+                  </p>
+                  <Link href="/products" className="btn btn-primary mt-4">
+                    See what&rsquo;s in stock
+                  </Link>
+                </div>
               ) : (
                 <div className="rounded-xl border border-line bg-card/60 p-4">
                   <p className="font-semibold text-ink">Not available yet</p>

@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { cardSpecs, colorFamily, formatPrice, type Product } from "@/lib/products";
+import {
+  cardSpecs,
+  colorFamily,
+  formatPrice,
+  inStock,
+  type Product,
+} from "@/lib/products";
 import { FLAT_SHIPPING } from "@/lib/stripe";
 
 /**
@@ -110,6 +116,13 @@ export function ProductCard({
           {product.compareAt && (
             <span className="tnum text-sm text-ink-faint line-through">
               {formatPrice(product.compareAt)}
+            </span>
+          )}
+          {/* Say it on the card, not three clicks later. These stay listed
+              and indexed on purpose, so the shopper should find out here. */}
+          {!inStock(product) && (
+            <span className="text-[0.6875rem] font-medium text-ink-faint">
+              Out of stock
             </span>
           )}
         </div>

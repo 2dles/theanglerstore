@@ -8673,9 +8673,45 @@ export const UNSOURCED: ReadonlySet<string> = new Set([
   "headlamp",
 ]);
 
-/** Can a customer actually buy this today? */
+/** Do we have a supplier behind this key at all? */
 export function isSourced(p: Product | string): boolean {
   return !UNSOURCED.has(typeof p === "string" ? p : p.key);
+}
+
+/**
+ * Listings our distributor is temporarily out of.
+ *
+ * This is NOT the same thing as UNSOURCED, and the difference matters.
+ * UNSOURCED means no supplier has ever stocked the key: the page is a
+ * placeholder, it carries no price, and it is hidden from every browsing
+ * surface and from the sitemap. A product in this set is the opposite — it is
+ * a real product at a real price from a real distributor who happens to have
+ * none today. So it stays indexed, stays linked, stays priced, and keeps
+ * being cited by the guides. It just cannot be put in a cart.
+ *
+ * Folding these into UNSOURCED instead would de-index seven pages that are
+ * likely back within weeks, replace their copy with "we can't get one", and
+ * break the bass-day bundle and two guides that reference them.
+ *
+ * Set from Burch Fishing Tackle's 2 Nov 2026 inventory file, cross-checked
+ * against their live Shopify JSON — both sources agreed on all seven. Delete
+ * a key the moment the next inventory file shows stock against its SKU;
+ * scripts/check-stock.ts prints exactly which lines to remove.
+ */
+export const OUT_OF_STOCK: ReadonlySet<string> = new Set([
+  "abu-max-x-combo",
+  "okuma-tundra-7",
+  "powerbait-chigger-craw",
+  "rage-bug",
+  "sabiki-6",
+  "zoom-fluke-smokin-shad",
+  "zoom-trick-worm-wrt",
+]);
+
+/** Can a customer actually put this in a cart today? */
+export function inStock(p: Product | string): boolean {
+  const key = typeof p === "string" ? p : p.key;
+  return isSourced(key) && !OUT_OF_STOCK.has(key);
 }
 
 /**
@@ -9077,11 +9113,28 @@ export function bundleById(id: string): Bundle | undefined {
 export function bundleItems(b: Bundle): Product[] {
   return b.keys
     .map(getProduct)
-    .filter((p): p is Product => Boolean(p) && isSourced(p!));
+    .filter((p): p is Product => Boolean(p) && inStock(p!));
 }
 
+/**
+ * A kit is sellable when enough of it is in stock AND its anchor is.
+ *
+ * minItems alone lets a kit degrade gracefully, which is right for the
+ * add-ons: the Beach Day kit is still a Beach Day kit if the swivels are out.
+ * It is wrong for the thing the kit is built around. Bass Day has six parts
+ * and a minimum of five, so losing the Abu combo would have left it on sale
+ * as a "bass day" with no rod and no reel - line, a senko, a jig head, a
+ * crankbait and a box. Nobody wants that, and selling it would be a small
+ * lie about what the kit is.
+ *
+ * So every anchor-role member must be in stock. The add-ons can come and go.
+ */
 export function bundleAvailable(b: Bundle): boolean {
-  return bundleItems(b).length >= b.minItems;
+  const anchorsHeld = b.keys.every((k) => {
+    const p = getProduct(k);
+    return !p || p.role !== "anchor" || inStock(p);
+  });
+  return anchorsHeld && bundleItems(b).length >= b.minItems;
 }
 
 /** Every bundle we can currently sell, in editorial order. */

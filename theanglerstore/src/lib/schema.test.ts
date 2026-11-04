@@ -17,6 +17,9 @@ import {
   UNSOURCED,
   brandOf,
   isSourced,
+  getProduct,
+  inStock,
+  OUT_OF_STOCK,
   listed,
   metaDescription,
   structuredSpecs,
@@ -165,6 +168,38 @@ check(
   "unsourced products are excluded from the sitemap",
   indexedButUnbuyable.length === 0,
   indexedButUnbuyable.join(", "),
+);
+
+// ── out of stock ───────────────────────────────────────────────────────────
+// The whole point of this state is that it is NOT the unsourced state. These
+// four checks pin that difference down, because the cheap mistake is to let
+// the two collapse into one and quietly de-index real products.
+const ghostKeys = [...OUT_OF_STOCK].filter((k) => !getProduct(k));
+check(
+  "every out-of-stock key is a real product",
+  ghostKeys.length === 0,
+  ghostKeys.join(", "),
+);
+
+const bothStates = [...OUT_OF_STOCK].filter((k) => UNSOURCED.has(k));
+check(
+  "no key is both unsourced and out of stock",
+  bothStates.length === 0,
+  bothStates.join(", "),
+);
+
+const droppedFromIndex = [...OUT_OF_STOCK].filter((k) => !listedKeys.has(k));
+check(
+  "out-of-stock products stay listed and indexed",
+  droppedFromIndex.length === 0,
+  droppedFromIndex.join(", "),
+);
+
+const stillBuyable = [...OUT_OF_STOCK].filter((k) => inStock(k));
+check(
+  "out-of-stock products are not buyable",
+  stillBuyable.length === 0,
+  stillBuyable.join(", "),
 );
 
 // ── editorial ──────────────────────────────────────────────────────────────
