@@ -12,6 +12,7 @@ import {
 } from "@/lib/products";
 import { productImages } from "@/lib/product-schema";
 import { ProductCard } from "@/components/ProductCard";
+import { guidesForCollection } from "@/lib/editorial";
 
 type Params = { slug: string };
 
@@ -47,6 +48,7 @@ export default async function CollectionPage({
   if (!cat) notFound();
 
   const items = byCategory(cat.name).filter(isColorCanonical);
+  const guides = guidesForCollection(cat.slug);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -133,6 +135,27 @@ export default async function CollectionPage({
           <div className="card mt-6 max-w-2xl border-l-2 border-l-amber-500/60 p-4">
             <p className="text-sm leading-relaxed text-ink-dim">{cat.notice}</p>
           </div>
+        )}
+
+        {guides.length > 0 && (
+          <section aria-labelledby="guides-h" className="mt-8 max-w-2xl">
+            <h2 id="guides-h" className="text-sm font-medium uppercase tracking-wider text-ink-faint">
+              Before you buy
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/guides/${g.slug}`}
+                    className="card block p-4 transition-colors hover:border-tide/60"
+                  >
+                    <p className="font-semibold">{g.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-dim">{g.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {items.length > 0 ? (

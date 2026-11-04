@@ -268,6 +268,28 @@ export default async function ProductPage({
           <span className="text-ink-dim">{product.name}</span>
         </nav>
 
+        {/* Phone-only header. On a 390px screen the 4:3 image alone fills
+            the first viewport, so a shopper arriving from "bait bucket"
+            saw a photo and a breadcrumb and had to scroll to learn the name
+            and the price. Name and price go first on small screens; the
+            full buy box (with the real H1) stays beside the image on lg+.
+            aria-hidden so screen readers do not hear the name twice. */}
+        <div className="mb-4 lg:hidden" aria-hidden="true">
+          <p className="text-2xl font-semibold leading-tight tracking-tight">
+            {product.name}
+          </p>
+          {sourced && (
+            <p className="tnum mt-1 text-xl font-semibold">
+              {formatPrice(product.price)}
+              {product.compareAt && (
+                <span className="tnum ml-2 text-base font-normal text-ink-faint line-through">
+                  {formatPrice(product.compareAt)}
+                </span>
+              )}
+            </p>
+          )}
+        </div>
+
         <div className="grid gap-10 lg:grid-cols-2">
           {/* ---- art ---- */}
           <div>
@@ -297,7 +319,10 @@ export default async function ProductPage({
               </span>
             </div>
 
-            <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            {/* sr-only below lg: the phone header above the image already
+                shows the name, and showing it twice on one screen reads as
+                a bug. The H1 stays in the DOM for crawlers and readers. */}
+            <h1 className="sr-only mt-2 text-3xl font-semibold leading-tight tracking-tight lg:not-sr-only sm:text-4xl">
               {product.name}
             </h1>
             <p className="mt-2 text-lg text-teal">{product.tagline}</p>

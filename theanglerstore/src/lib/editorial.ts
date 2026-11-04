@@ -1683,6 +1683,37 @@ export const SPECIES: Species[] = [
 
 // ── lookups ──────────────────────────────────────────────────────────────────
 
+/**
+ * Which guides a collection page should point at.
+ *
+ * The collection pages were 140-370 words of grid with no link to the guide
+ * that answers the question the visitor arrived with; every ranking category
+ * page (Dick's, FishUSA) carries a "read the guide" link. Keyed by collection
+ * slug. Validated in validateEditorial() so a renamed guide cannot leave a
+ * collection pointing at a 404.
+ */
+export const COLLECTION_GUIDES: Record<string, string[]> = {
+  "bait-live-wells": ["best-bait-bucket-for-fishing", "how-to-catch-sand-crabs-for-bait"],
+  "kayak-paddle": ["kayak-fishing-gear-checklist", "how-to-anchor-a-kayak-for-fishing"],
+  "nets-landing": ["best-landing-net-for-fishing", "how-to-keep-fish-fresh"],
+  lights: ["fishing-lights-green-vs-blue"],
+  "surf-rods": ["beginner-surf-fishing-setup", "what-size-reel-for-surf-rod"],
+  reels: ["what-size-reel-for-surf-rod", "beginner-surf-fishing-setup"],
+  combos: ["beginner-surf-fishing-setup"],
+  "line-leader": ["best-line-for-surf-fishing", "surf-fishing-rigs"],
+  "terminal-tackle": ["surf-fishing-rigs", "surf-fishing-sinker-size", "circle-hook-vs-j-hook"],
+  "rod-holders": ["beginner-surf-fishing-setup"],
+  tools: ["how-to-keep-fish-fresh"],
+  coolers: ["how-to-keep-fish-fresh"],
+  "safety-flotation": ["kayak-fishing-gear-checklist"],
+};
+
+export function guidesForCollection(slug: string): Guide[] {
+  return (COLLECTION_GUIDES[slug] ?? [])
+    .map(getGuide)
+    .filter((g): g is Guide => Boolean(g));
+}
+
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
 }
@@ -1735,6 +1766,13 @@ export function validateEditorial(): string[] {
     checkSections(`guide/${g.slug}`, g.sections);
     for (const r of g.related ?? []) {
       if (!GUIDES.some((x) => x.slug === r)) problems.push(`guide/${g.slug}: related "${r}" not found`);
+    }
+  }
+
+  for (const [coll, guideSlugs] of Object.entries(COLLECTION_GUIDES)) {
+    if (!slugs.has(coll)) problems.push(`collection guides: collection "${coll}" does not exist`);
+    for (const g of guideSlugs) {
+      if (!GUIDES.some((x) => x.slug === g)) problems.push(`collection guides: ${coll} -> guide "${g}" not found`);
     }
   }
 
