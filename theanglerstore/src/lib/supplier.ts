@@ -364,6 +364,11 @@ const SUPPLIER: Record<string, SupplierItem> = {
   // the figure already recorded above. SKU and manufacturer part are the same
   // string on their system, so both columns match.
   "sinker-slide-glow": { sku: "CC-SNKSLIDE", mfgPart: "CC-SNKSLIDE", cost: 1.06, supplier: "burch" },
+  // Saltwater jig heads and a glow sabiki, from Burch's 2 Nov 2026 file.
+  "jig-head-fish-1-8": { sku: "SWFH18-AST", mfgPart: "SWFH18-AST", cost: 3.4, supplier: "burch" },
+  "jig-head-fish-1-4": { sku: "SWFH14-6", mfgPart: "SWFH14-6", cost: 4.4, supplier: "burch" },
+  "jig-head-fish-3-8": { sku: "SWFH38-AST", mfgPart: "SWFH38-AST", cost: 6.39, supplier: "burch" },
+  "sabiki-glow-6": { sku: "L946-6", mfgPart: "L946-6", cost: 1.68, supplier: "burch" },
   "sinker-slide-boss": { sku: "BKSS-5", mfgPart: "BKSS-5", cost: 2.27, supplier: "burch" },
   "circle-hook-6-0": { sku: "L2004GH-6/0", mfgPart: "L2004GH-6/0", cost: 5.26, supplier: "burch" },
   "circle-hook-7-0": { sku: "L2004GH-7/0", mfgPart: "L2004GH-7/0", cost: 5.26, supplier: "burch" },

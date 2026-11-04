@@ -7332,6 +7332,115 @@ export const PRODUCTS: Product[] = [
     role: "add-on",
     shipsIn: STANDARD_SHIPS_IN,
   },
+  /*
+   * Saltwater jig heads, added 3 Nov 2026 from Burch's 2 Nov inventory file.
+   *
+   * We had four jig heads and every one was a freshwater finesse head, which
+   * is odd for a shop whose four species pages are surfperch, halibut,
+   * corbina and striped bass. A soft plastic on a jig head is the standard
+   * presentation for two of those four. This closes that.
+   *
+   * Specs are Eagle Claw's own: fish head profile, 90-degree leg, SeaGuard
+   * coating. We do not state a hook size because Eagle Claw does not publish
+   * one per weight in this pack.
+   */
+  {
+    key: "jig-head-fish-1-8",
+    name: "Eagle Claw Saltwater Fish Head Jig — 1/8 oz, Assorted, 10-Pack",
+    category: "Lures",
+    price: 4.99,
+    tagline: "The lightest head that still holds the bottom",
+    blurb:
+      "A fish-head profile on a 90-degree leg, which is what keeps a soft plastic running straight instead of rolling on the retrieve. The hook carries Eagle Claw's SeaGuard coating against salt. An eighth of an ounce is the surf and bay weight: heavy enough to feel, light enough to swim a grub slowly over sand without ploughing it.",
+    specs: [
+      { label: "Brand", value: "Eagle Claw" },
+      { label: "Weight", value: "1/8 oz" },
+      { label: "Color", value: "Assorted" },
+      { label: "Quantity", value: "10" },
+      { label: "Finish", value: "SeaGuard" },
+      { label: "Ships in", value: "3–7 business days" },
+    ],
+    features: [
+      "Fish head profile on a 90-degree leg",
+      "SeaGuard coating against saltwater corrosion",
+      "1/8 oz for calm water and slow retrieves",
+      "10 per pack",
+    ],
+    gradient: ["#22303f", "#46647e"],
+    glyph: "jig",
+    pairsWith: ["zoom-super-fluke-jr", "jig-head-fish-1-4", "braided-line"],
+    whenToUse: "Working a soft plastic slowly over sand in calm surf.",
+    featured: false,
+    prop65: true,
+    image:
+      "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/898413_22b03e62-0858-4c17-9a5c-39551765026f.png",
+    role: "add-on",
+    shipsIn: STANDARD_SHIPS_IN,
+  },
+  {
+    key: "jig-head-fish-1-4",
+    name: "Eagle Claw Saltwater Fish Head Jig — 1/4 oz, Red, 10-Pack",
+    category: "Lures",
+    price: 6.49,
+    tagline: "The weight to start with if you buy one",
+    blurb:
+      "The middle weight, and the one that covers the most days. A quarter ounce casts into a light onshore wind, gets down through a moving trough and still comes back slowly enough to stay in front of a halibut. Red heads on this one, which some anglers want for the gill flash and others ignore entirely.",
+    specs: [
+      { label: "Brand", value: "Eagle Claw" },
+      { label: "Weight", value: "1/4 oz" },
+      { label: "Color", value: "Red" },
+      { label: "Quantity", value: "10" },
+      { label: "Finish", value: "SeaGuard" },
+      { label: "Ships in", value: "3–7 business days" },
+    ],
+    features: [
+      "Fish head profile on a 90-degree leg",
+      "SeaGuard coating against saltwater corrosion",
+      "1/4 oz, the everyday surf weight",
+      "10 per pack",
+    ],
+    gradient: ["#2a2f3d", "#5a6076"],
+    glyph: "jig",
+    pairsWith: ["zoom-super-fluke-jr", "jig-head-fish-3-8", "braided-line"],
+    whenToUse: "The default jig head for halibut and bass off the beach.",
+    featured: false,
+    prop65: true,
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/132943.jpg",
+    role: "add-on",
+    shipsIn: STANDARD_SHIPS_IN,
+  },
+  {
+    key: "jig-head-fish-3-8",
+    name: "Eagle Claw Saltwater Fish Head Jig — 3/8 oz, Assorted, 10-Pack",
+    category: "Lures",
+    price: 9.49,
+    tagline: "For current, wind, and the far side of the bar",
+    blurb:
+      "Three-eighths is what you move up to when the lighter heads stop reaching bottom: a running current, a crosswind, or a bait you need past the second bar. It sinks faster than you want in calm water, which is the trade. Carry it alongside the 1/4 rather than instead of it.",
+    specs: [
+      { label: "Brand", value: "Eagle Claw" },
+      { label: "Weight", value: "3/8 oz" },
+      { label: "Color", value: "Assorted" },
+      { label: "Quantity", value: "10" },
+      { label: "Finish", value: "SeaGuard" },
+      { label: "Ships in", value: "3–7 business days" },
+    ],
+    features: [
+      "Fish head profile on a 90-degree leg",
+      "SeaGuard coating against saltwater corrosion",
+      "3/8 oz for current, wind and distance",
+      "10 per pack",
+    ],
+    gradient: ["#243644", "#4b7288"],
+    glyph: "jig",
+    pairsWith: ["jig-head-fish-1-4", "zoom-super-fluke-jr", "braid-hivis"],
+    whenToUse: "Moving water, a crosswind, or casting past the second bar.",
+    featured: false,
+    prop65: true,
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/898413.png",
+    role: "add-on",
+    shipsIn: STANDARD_SHIPS_IN,
+  },
   {
     key: "crappie-magnet-minnow-heads",
     name: "Leland Crappie Magnet Eye Hole Jig Head — 1/8 oz, White, 5-Pack",
@@ -8049,6 +8158,43 @@ export const PRODUCTS: Product[] = [
     whenToUse: "Catching small live bait off a pier or jetty.",
     featured: false,
     image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/1001018.png",
+    role: "add-on",
+    shipsIn: STANDARD_SHIPS_IN,
+  },
+  /*
+   * Added 3 Nov 2026 because the P-Line size 6 above went out of stock at
+   * Burch, and the striped bass rig table tells people to catch live bait on
+   * a sabiki. A rig table that points at something unbuyable is a dead end.
+   * Same hook size, different maker, 36 on hand.
+   */
+  {
+    key: "sabiki-glow-6",
+    name: "Eagle Claw Sabiki Rig — Size 6, White/Glow",
+    category: "Terminal Tackle",
+    price: 2.49,
+    tagline: "Six dressed hooks, and they glow",
+    blurb:
+      "The same job as the P-Line rig: six small dressed hooks on one leader, dropped into a bait school and jigged. The dressing here is white with a glow finish, which is worth having in the hour before sunrise and in deeper water off a pier, where there is less light for bait to see a plain mylar strip.",
+    specs: [
+      { label: "Brand", value: "Eagle Claw" },
+      { label: "Hook size", value: "6" },
+      { label: "Dressing", value: "White / glow" },
+      { label: "Hooks", value: "6 per rig" },
+      { label: "Ships in", value: "3–7 business days" },
+    ],
+    features: [
+      "Six dressed hooks on one leader",
+      "Glow dressing for low light and deeper water",
+      "Size 6 covers anchovy-sized bait",
+      "Cheap enough to carry several",
+    ],
+    gradient: ["#1f3340", "#436c82"],
+    glyph: "rig",
+    pairsWith: ["circle-hook-6-0", "landing-net", "fluoro-leader"],
+    whenToUse: "Catching live bait at first light or off a deeper pier.",
+    featured: false,
+    prop65: true,
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/1079686.png",
     role: "add-on",
     shipsIn: STANDARD_SHIPS_IN,
   },
