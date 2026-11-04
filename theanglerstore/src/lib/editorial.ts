@@ -858,6 +858,420 @@ export const GUIDES: Guide[] = [
     ],
     related: ["surf-fishing-rigs", "best-line-for-surf-fishing", "how-to-read-a-tide-chart"],
   },
+  {
+    slug: "best-bait-bucket-for-fishing",
+    title: "Which Bait Bucket Keeps Bait Alive Longest?",
+    description:
+      "Aerated or not, one chamber or two, battery or mains. How bait actually dies in a bucket, which bucket stops it, and when a cheap bucket plus a floating aerator beats the built-in kind.",
+    published: "2026-11-04",
+    sections: [
+      {
+        body: [
+          "Live bait outfishes dead bait on most days, and it's not close. The problem is that bait starts dying the moment it goes in the bucket, and by the time you're rigged and casting, half of it is floating.",
+          "A bait bucket has one job: slow that down. Here's how they fail, and what to buy so yours doesn't.",
+        ],
+      },
+      {
+        heading: "Why does bait die in a bucket?",
+        body: [
+          "Three things kill bait in a bucket, in this order: no oxygen, warm water, and their own waste.",
+          "Oxygen goes first. A few dozen anchovies or shrimp pull the dissolved oxygen out of a gallon of still water in well under an hour, faster on a hot day because warm water holds less of it to begin with. That's the whole reason aerators exist. The other two are slower, and a bucket in the shade with a water change every hour or two mostly handles them.",
+          "So the question isn't really which bucket. It's whether you're putting air in the water, and whether you can get bait out without dumping the lot on the sand.",
+        ],
+      },
+      {
+        heading: "Do you need an aerated bait bucket?",
+        body: [
+          "If the bait is going to be in there longer than about thirty minutes, yes. That covers nearly every surf and pier session.",
+          "If you're netting bait and fishing it within a few casts, a plain bucket is fine and you'd be paying for an aerator you never switch on. Most people aren't that organised, which is why the aerated bucket is the one we'd point a first-time buyer at.",
+        ],
+      },
+      {
+        heading: "Built-in aerator or clip-on?",
+        table: {
+          head: ["Setup", "Good", "Not so good", "Buy it if"],
+          rows: [
+            ["Bucket with built-in aerator", "Nothing to forget, one thing to carry, lift-out inner chamber", "One battery compartment to keep dry, bucket and pump live or die together", "You want one object that works out of the box"],
+            ["Any bucket + floating aerator", "Cheapest route to aeration, moves between buckets and live wells, keeps working if the bucket cracks", "Two things to carry, floats where it wants to", "You already own a bucket, or want to aerate a cooler"],
+            ["Mains aerator in a tub", "Runs indefinitely, holds bait overnight or for days", "Needs an outlet, so it's a garage or dock setup, not a beach one", "You buy bait the night before, or keep it between trips"],
+          ],
+        },
+        products: ["bait-bucket", "aerator-floating", "aerator-110"],
+      },
+      {
+        heading: "What does a two-chamber bucket actually do?",
+        body: [
+          "The inner chamber is a perforated basket that lifts out of the outer bucket. You lift it, grab a bait, drop it back. The bait never leaves water for more than a few seconds and you never have to tip a gallon of water over the deck to catch one anchovy.",
+          "It also means the bait sits in the clean water, with the waste settling below the basket, which stretches how long you can go between water changes. If you buy one bucket, make it a two-chamber one.",
+        ],
+      },
+      {
+        heading: "How do you keep bait alive longer in any bucket?",
+        body: [
+          "Don't overfill it. A gallon of water supports a modest handful of baitfish, not a cast net's worth. If the net came up heavy, keep what you'll use in the next hour and let the rest go.",
+          "Keep it in the shade and change the water. Dip out half and refill from the sea every hour on a warm day. Fresh seawater brings oxygen with it, which is why this works even without a pump.",
+          "Pull out the dead ones. A dead bait fouls the water faster than a live one uses the oxygen.",
+          "Match the water. Bait that was netted in 58-degree water and dropped into a bucket that's been sitting in a hot car doesn't recover. Fill the bucket from the water you're fishing, right before the bait goes in.",
+        ],
+      },
+      {
+        heading: "What goes in the bucket?",
+        body: [
+          "A bucket is only useful if you have a way to fill it. A cast net puts a morning's bait in it in one throw once you've learned to open it, and a seine does the same job with two people in knee-deep water. A sabiki rig catches bait on your fishing rod, one or six at a time, which is slower but needs no skill beyond dropping it in a school.",
+          "If you fish the California surf, sand crabs want a bucket with a little damp sand in it rather than water. We've a separate guide on collecting them.",
+        ],
+        products: ["cast-net-4", "frabill-seine-net-4-x-12-mesh", "sabiki-glow-6"],
+      },
+      {
+        heading: "What we don't stock",
+        body: [
+          "We don't carry insulated bait buckets, the foam-walled kind that holds temperature for a full day in the sun, or the large wheeled live-bait tanks. If you fish long summer days from a boat, an insulated bucket is worth having and you'll find them at any marine chandlery.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does bait live in an aerated bucket?",
+        a: "Hardy bait like shrimp or mudsuckers can go a full day with aeration, shade and a water change or two. Delicate bait like anchovies or sardines is a few hours even with everything right. Plan to catch or buy them as late as you can.",
+      },
+      {
+        q: "Can I use a cooler as a bait bucket?",
+        a: "Yes, and it's one of the better options because it holds temperature. Drop a floating aerator in, leave the lid cracked so the pump can breathe, and change the water the same way you would in a bucket.",
+      },
+      {
+        q: "Do bait buckets need batteries?",
+        a: "Only the aerator does. The built-in and floating aerators we stock run on batteries, which is what makes them portable. The mains aerator plugs into a wall and is for home or dock use.",
+      },
+    ],
+    related: ["how-to-catch-sand-crabs-for-bait", "how-to-keep-fish-fresh"],
+  },
+  {
+    slug: "how-to-anchor-a-kayak-for-fishing",
+    title: "How to Anchor a Kayak for Fishing",
+    description:
+      "Grapnel or no anchor at all, how much rope, why a trolley matters more than the anchor, and the one way of anchoring a kayak that can flip it.",
+    published: "2026-11-04",
+    sections: [
+      {
+        body: [
+          "A kayak that's drifting past the fish at two knots is a kayak that's barely fishing. Anchoring fixes that, and it's also the one piece of kayak fishing where a cheap mistake can put you in the water.",
+          "So this guide starts with the dangerous part, then gets to what to buy.",
+        ],
+      },
+      {
+        heading: "Why should you never anchor a kayak from the side?",
+        body: [
+          "Current and wind push on the whole length of the boat. If the anchor line is tied off at the side, the kayak turns broadside to the flow, the water piles up against the upstream edge, and a sit-on-top can roll in a surprisingly gentle current. In a tidal channel it can happen fast.",
+          "Anchor from the bow or the stern, so the boat points into the flow and the water runs past it instead of into it. Everything else in this guide is secondary to that.",
+          "And carry a knife where you can reach it one-handed. If the anchor fouls and the current is loading the boat, you cut the line. Rope is cheap.",
+        ],
+      },
+      {
+        heading: "What size anchor does a kayak need?",
+        body: [
+          "Less than you'd think. A kayak weighs a few hundred pounds with you in it and sits high in the water, so a 3 to 4 lb folding grapnel holds a typical fishing kayak in moderate current over a reef, a rock pile or a drop-off, which is most of where you'd want to stop.",
+          "The grapnel's folding tines dig into rock and rubble, which is why it's the kayak standard. Over clean sand it's weaker than a fluke anchor of the same weight, but a fluke doesn't fold, and a thing you can't stow on a kayak is a thing you leave in the garage.",
+          "If you fish strong tidal current regularly, go heavier, or don't anchor at all and drift. More on that below.",
+        ],
+        products: ["yakgear-grapnel-anchor"],
+      },
+      {
+        heading: "How much anchor line do you need?",
+        body: [
+          "The rule is scope: the length of line out should be several times the depth of water, because a line that pulls along the bottom holds and a line that pulls up at a steep angle drags. Three to one is the practical minimum in calm water, five to one or more in current. For fishing in twenty feet of water, that's 60 to 100 feet of line.",
+          "A small float on the end of the line is worth having. If you need to let go of the anchor to deal with a fish or a wave, the float marks it and you come back for it.",
+          "Kits that come with the anchor, line, float and a bag are the sensible way to buy this, because a loose grapnel in the hull is a set of hooks looking for something to catch.",
+        ],
+      },
+      {
+        heading: "What is an anchor trolley and do you need one?",
+        body: [
+          "An anchor trolley is a loop of cord running along one side of the kayak, bow to stern, with a ring on it. The anchor line runs through the ring. Slide the ring to the bow and you're anchored from the bow; slide it to the stern and you're anchored from the stern. You never have to reach past the ends of the boat, and you never anchor from the side.",
+          "Given what the first section says, yes, you need one, or you need to be very disciplined about running the line to the bow by hand. The trolley is the piece that makes anchoring from a seated position safe and repeatable, which is why experienced kayak anglers will tell you to buy the trolley before the anchor.",
+          "We don't stock a trolley kit. They're a few pulleys, some cord and a ring, and any kayak shop has them. What we do stock is the part that goes with it: a cleat that lets you pay out line, lock it and release it with one hand.",
+        ],
+        products: ["scotty-276-anchor-lock"],
+      },
+      {
+        heading: "When is it better not to anchor at all?",
+        body: [
+          "Often. Drifting with the current covers water and presents a bait naturally, which is how a lot of kayak fishing gets done. A drift sock, a small parachute on a line, slows the drift to a fishable speed without stopping you. We don't sell one, but if you fish open water more than structure, it's a more useful purchase than an anchor.",
+          "A stakeout pole, a pole pushed into the bottom in water shallower than about six feet, is quicker than an anchor and silent, which matters on a flat. Again, not something we stock.",
+          "Where the anchor wins is holding over a specific spot in depth, a reef edge or a channel drop, for as long as the bite lasts. That's what the grapnel is for.",
+        ],
+      },
+      {
+        heading: "What else should be on the kayak before you anchor?",
+        body: [
+          "A paddle leash, because the moment you take both hands off the paddle to handle an anchor line is the moment it goes over the side. A leash costs less than lunch and removes the swim.",
+          "Something that makes you findable if you go in. A water-activated strobe clipped to your PFD switches itself on when it hits the water and makes you a flashing light rather than a dark head in the chop. If you fish dawn, dusk or any distance offshore, it's not optional.",
+        ],
+        products: ["yakgear-paddle-leash", "acr-c-strobe-h2o"],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you anchor a kayak in the surf?",
+        a: "Don't. Breaking waves load an anchored boat hard and from behind, and the line is a tether you can't get away from. Anchor outside the break or not at all.",
+      },
+      {
+        q: "Will a 3.3 lb anchor hold a kayak?",
+        a: "In moderate current over a bottom the tines can grip, yes, especially with enough scope out. In strong tidal flow or over hard-packed sand, it'll drag, and a heavier anchor or a decision to drift instead is the answer.",
+      },
+      {
+        q: "Where do you attach the anchor on a sit-on-top?",
+        a: "To the bow or stern, ideally through an anchor trolley so you can shift between them from your seat. Never to a side handle or a side-mounted cleat on its own.",
+      },
+    ],
+    related: ["kayak-fishing-gear-checklist", "how-to-read-a-tide-chart"],
+  },
+  {
+    slug: "kayak-fishing-gear-checklist",
+    title: "Kayak Fishing Gear: What You Actually Need",
+    description:
+      "The short list of gear that makes a fishing kayak fishable, in the order it matters: the safety items, the things that stop you losing gear, and the rigging you can add without drilling.",
+    published: "2026-11-04",
+    sections: [
+      {
+        body: [
+          "A fishing kayak comes with a hull, a seat and a lot of empty track. What turns it into a fishing boat is maybe a dozen small purchases, most of them under forty dollars.",
+          "This is that list, in priority order. If your budget runs out halfway down, you've still bought the right half.",
+        ],
+      },
+      {
+        heading: "What's the safety gear for kayak fishing?",
+        body: [
+          "A PFD you'll actually wear. On a kayak you're sitting at the waterline with a hook in one hand and a paddle in the other, and the water is colder than it looks. A fishing-cut PFD with the pockets high and the back cut away for the seat is worth the extra over a generic one. We don't stock PFDs; buy one that fits, in person.",
+          "A way to be seen. A water-activated strobe on the shoulder of your PFD turns itself on if you go over the side. If you launch before light or fish past dusk, add a white light you can mount high.",
+          "A knife on your PFD, for an anchor line or a wrap of braid around something it shouldn't be around.",
+          "A whistle on the PFD, because a voice doesn't carry over wind and a whistle does. A phone in a dry bag, and someone on shore who knows your plan. The phone and the person aren't for sale here, and they matter more than the rest of the page.",
+        ],
+        products: ["acr-c-strobe-h2o", "orion-safety-whistle"],
+      },
+      {
+        heading: "How do you stop losing gear off a kayak?",
+        body: [
+          "Everything that isn't tied on will eventually go in. The paddle first, usually while you're fighting a fish. A coiled paddle leash is the cheapest insurance on the boat.",
+          "Rods next. A rod leash on each one, or at minimum a holder that grips the rod rather than cradling it, saves the outfit the first time a wave comes over the bow.",
+          "Then the small tools. A pair of pliers that floats, or a gripper that floats, means a fumble over the side is a reach rather than a loss.",
+        ],
+        products: ["yakgear-paddle-leash", "rapala-floating-fish-gripper-6", "rapala-angler-s-pliers-6-1-2"],
+      },
+      {
+        heading: "What rod holders work on a kayak?",
+        body: [
+          "Almost every modern fishing kayak has gear track moulded into the deck, and the whole point of it is that you don't drill. Track-mount holders slide in, tighten by hand and lift out when the boat goes on the roof.",
+          "You want at least two: one to hold the rod while you paddle, angled back and low so it clears the paddle stroke, and one for a second rod or a bait rod while you work a lure. A holder that grips the rod at an adjustable angle does both jobs.",
+          "If your kayak has no track, a flush-mount holder behind the seat is the traditional answer. It does mean cutting a hole in the hull, so measure twice.",
+        ],
+        products: ["railblaza-rod-holder-ii", "track-holder"],
+      },
+      {
+        heading: "Do you need a fish finder on a kayak?",
+        body: [
+          "For fishing structure in any depth, it changes the day. For surf-zone and flats fishing, it's a luxury. If you fit one, the mount matters as much as the unit: the screen has to hold still in chop and tilt to a readable angle in sun, and it has to come off in seconds at the ramp.",
+          "We don't stock fish finders or their batteries. The mount, we do.",
+        ],
+        products: ["railblaza-hexx-mount"],
+      },
+      {
+        heading: "What are the small things everyone forgets?",
+        body: [
+          "Scupper plugs. Sit-on-tops drain through holes in the deck, which is good when a wave comes aboard and bad when every small wave puts cold water up through the floor. Plugs go in for winter and come out for summer.",
+          "A spare drain plug. The one in your kayak will fall out at the ramp one day, and the kits come with both common thread sizes so you don't have to know which yours is.",
+          "An anchor, if you fish structure, and a way to anchor safely. That's a guide on its own.",
+        ],
+        products: ["yakgear-scupper-plugs", "yakgear-drain-plug-kit", "yakgear-grapnel-anchor"],
+      },
+      {
+        heading: "What about canoe fishing gear?",
+        body: [
+          "Most of this list transfers. A canoe has gunwales instead of gear track, so holders that clamp to a rail or mount to a flat surface replace the track mounts, and the paddle leash is if anything more important because a canoe paddle floats away faster. The anchoring advice is the same: bow or stern, never the side, and a canoe is more sensitive to it than a sit-on-top.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What's the first thing to buy for a fishing kayak?",
+        a: "A PFD that fits and you'll wear. After that, a paddle leash and a rod holder, in that order. The leash stops you losing the thing that gets you home.",
+      },
+      {
+        q: "Can I use regular surf gear from a kayak?",
+        a: "The reels and line, yes. A ten-foot surf rod is unwieldy from a seated position; seven to eight feet is the practical ceiling on a kayak, and six and a half is more comfortable.",
+      },
+      {
+        q: "Do I need to drill my kayak to add rod holders?",
+        a: "Not if it has gear track. Track-mount holders install by hand and come off the same way. Flush mounts need a hole and are permanent.",
+      },
+    ],
+    related: ["how-to-anchor-a-kayak-for-fishing", "what-size-reel-for-surf-rod"],
+  },
+  {
+    slug: "fishing-lights-green-vs-blue",
+    title: "Fishing Lights: Green vs Blue, and Submersible vs Above-Water",
+    description:
+      "How a fishing light actually attracts fish, why green and blue both work in different water, and the difference between a submersible, a dock light and a flood.",
+    published: "2026-11-04",
+    sections: [
+      {
+        body: [
+          "Night fishing under a light is one of the few things in fishing that works for a reason you can see happening. The light draws plankton, the plankton draws bait, and the bait draws what you came for, in roughly that order and roughly in the first hour.",
+          "Choosing the light comes down to two questions: which colour, and does it go in the water or above it.",
+        ],
+      },
+      {
+        heading: "Green or blue fishing light?",
+        body: [
+          "Both work. The physics is that green and blue are the colours water absorbs least, so they travel furthest and light the biggest volume. Of the two, blue goes further in genuinely clear water, and green holds up better the moment the water has any colour to it, which on most coasts and in most bays is most nights.",
+          "That's why green is the default and the colour most lights are sold in. Blue is the right call on a clear offshore night or over a clean sand bottom in calm conditions. If you fish one spot, ask what the regulars run there before you decide, because local water decides this more than theory does.",
+          "White light works too, and it's what your dock light already is. It attracts bait less selectively and lights up the surface, which can push the fish you actually want deeper. If you're buying a light rather than using the one on the dock, buy a colour.",
+        ],
+      },
+      {
+        heading: "Submersible, dock-mounted or flood?",
+        table: {
+          head: ["Type", "Where the light goes", "Best for", "Power"],
+          rows: [
+            ["Submersible", "In the water, on a cord", "Concentrating bait at one point below the boat or pier. The most efficient, since none of the light bounces off the surface", "12V battery or boat supply"],
+            ["Dock-mounted", "Just above the surface, fixed", "A permanent spot you fish repeatedly. Switch it on an hour before, leave it running", "Mains, 120V"],
+            ["Flood", "Above the water, spread wide", "Lighting an area to fish and see in, rather than concentrating bait at a point", "Mains, 120V"],
+          ],
+        },
+        products: ["submersible-light", "dock-light", "flood-light"],
+      },
+      {
+        heading: "Why is a submersible light more efficient?",
+        body: [
+          "Light hitting water from above loses a chunk of itself to reflection off the surface, more at low angles. A light already under the surface has nothing to reflect off, so far more of the watts go into the water column.",
+          "The trade is power. A submersible runs on 12V, which means a boat battery or a portable one, and it draws real current. The one we stock pulls around 7 amps at 84 watts, which a small deep-cycle battery sustains for a full session but a car jump pack won't.",
+          "The other trade is the cord. A submersible light on a pier has fifteen feet of cable between you and it, and every hooked fish wants to go around it. Keep the light off to one side of where you're fishing.",
+        ],
+        products: ["submersible-light"],
+      },
+      {
+        heading: "How long before the fish show up?",
+        body: [
+          "Give it an hour. The plankton gathers in minutes, the baitfish in a quarter hour or so, and the predators behind them on no fixed schedule. A light that's been on since dusk fishes better at nine than one switched on at nine.",
+          "Dock lights that run all night, every night, build a resident population of bait over weeks, which is why the best dock lights are the ones that have been there for years. If you own the dock, leave it on a timer.",
+          "Fish the edge, not the centre. Predators hold just outside the lit circle and dart in. A bait or lure worked along the shadow line gets far more takes than one dropped in the brightest water.",
+        ],
+      },
+      {
+        heading: "What about a spotlight?",
+        body: [
+          "A handheld spotlight isn't a fishing light. It's for finding the channel marker, the mooring or the ramp on the way in, and for the one time a year you need to see what's thrashing at the net. Four hundred lumens does that without destroying everyone's night vision on deck. Don't aim it at the water you're fishing.",
+        ],
+        products: ["attwood-handheld-spotlight-400-lumens-12v"],
+      },
+      {
+        heading: "What we don't stock",
+        body: [
+          "Battery-powered portable fishing lights, the kind with a built-in lithium pack you throw in a kayak or carry down a pier, and the larger multi-head dock arrays. Both exist and both are good for what they are. The lights we carry are the wired kind, which are cheaper per watt and last longer, at the cost of needing a battery or a socket nearby.",
+          "Also worth saying: some waters restrict lights, and some marinas restrict dock lights. Check your own rules before mounting one.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does a green light attract fish in freshwater?",
+        a: "Yes. The plankton-to-bait-to-predator chain works the same way in a lake. Crappie under a green light off a dock is a whole style of fishing on its own.",
+      },
+      {
+        q: "How deep should a submersible light hang?",
+        a: "A few feet down is usually right, enough that the surface isn't lit up and the light is actually in the water column. Deeper in clear water, shallower in murky water where the light won't carry anyway.",
+      },
+      {
+        q: "Can I run a submersible light from my car battery?",
+        a: "Technically, but a light drawing several amps for hours will flatten a car battery you then need to start the car with. Use a separate deep-cycle battery.",
+      },
+    ],
+    related: ["best-bait-bucket-for-fishing", "how-to-read-a-tide-chart"],
+  },
+  {
+    slug: "best-landing-net-for-fishing",
+    title: "How to Pick a Landing Net",
+    description:
+      "Hoop size, handle length, mesh type and why a pier needs a different net from a boat. Plus when a gripper or a gaff is the better tool.",
+    published: "2026-11-04",
+    sections: [
+      {
+        body: [
+          "The fish you lose at the net are the ones you remember. A net that's too small, too short or that tangles every hook on the lure costs more fish than a bad knot does.",
+          "Three decisions: how big a hoop, how long a handle, and what the mesh is made of. In that order.",
+        ],
+      },
+      {
+        heading: "What size landing net do you need?",
+        body: [
+          "Bigger than you think, within reason. The hoop has to take the fish head-first with room to spare, because a fish that touches the rim on the way in bolts. For surfperch, bass and anything under a few pounds, a hoop around sixteen inches is plenty. For halibut, stripers and anything you'd call a good fish, go to twenty inches or more, and make sure the bag is deep enough that the fish can't flip out over the top.",
+          "The limit is what you can carry. A big hoop on a long handle is awkward on a crowded pier and a liability in a kayak, which is where the folding nets earn their place.",
+        ],
+      },
+      {
+        heading: "How long should the handle be?",
+        body: [
+          "This is the one people get wrong, and it depends entirely on how far you are above the water.",
+          "Wading or on a beach, the water's at your feet and a short fixed handle is all you want. In a boat, three to four feet reaches over the gunwale. On a pier, a jetty or a high bank, you can be six feet or more above the surface, and no handle a person can swing reaches that. That's what telescoping handles are for: compact to carry, extended to reach.",
+          "A fixed handle is stronger than a telescoping one at the same length, because there's no joint to slip under load. If you always fish the same height, fixed is the better buy.",
+        ],
+        products: ["net-handle", "net-handle-5"],
+      },
+      {
+        heading: "Rubber, knotless or knotted mesh?",
+        table: {
+          head: ["Mesh", "On the fish", "With hooks", "Weight and drag", "Buy it if"],
+          rows: [
+            ["Rubber", "Kindest, doesn't strip slime", "Trebles mostly don't catch", "Heaviest, most drag in the water", "You release fish or throw lures with trebles"],
+            ["Knotless nylon", "Good, far gentler than knotted", "Catches hooks less than knotted", "Light", "General use, a sensible default"],
+            ["Knotted nylon", "Roughest on fish", "Catches everything", "Lightest, cheapest", "You're keeping what you net and fishing bait"],
+          ],
+        },
+        body: [
+          "We stock knotless nets. We don't currently stock a rubber-mesh net, and if you fish treble-hook lures and release most of what you catch, a rubber net is worth buying elsewhere. It's the single biggest reduction in time spent untangling a lure from a net bag.",
+        ],
+        products: ["landing-net", "attwood-fold-n-stow-fishing-net-small", "shurhold-shur-lok-landing-net-17-x-20-x-30"],
+      },
+      {
+        heading: "Why would you want a net on a quick-release handle?",
+        body: [
+          "One handle, several heads. A landing net for fish, a fine-mesh dip net for shrimp and bait, a crab net, a gaff for a fish you're keeping that's past the size a net manages well. The head clips on and off in a second, so the long handle you paid for does every job instead of one.",
+          "A curved adapter between handle and head is the fussy-sounding extra that turns out to matter: it puts the hoop in front of the fish rather than in line with a straight pole, which is the difference between scooping and chasing.",
+        ],
+        products: ["curved-adapter", "shurhold-shur-lok-shrimp-shad-dip-net-17-x-2", "crab-net"],
+      },
+      {
+        heading: "How do you actually net a fish?",
+        body: [
+          "Head first, always. A fish swims forward, so a net presented in front of it has the fish swim in; a net chased from behind has the fish swim away, and a tail touched by mesh gets a fresh burst of energy.",
+          "Put the net in the water and hold it still. Lead the fish over it with the rod, then lift. Stabbing at a fish with a net is how you knock it off the hook.",
+          "Don't net a green fish. Let it tire. A fish that's still running when it sees the net will find a way past it, and a big one can break a light hoop.",
+        ],
+      },
+      {
+        heading: "When is a gripper or a gaff better than a net?",
+        body: [
+          "A lip gripper is the better tool for anything you want to control without a net bag: a toothy fish, a fish covered in hooks, or a fish you're weighing and releasing. It's also the only practical option in a kayak where a net has nowhere to go. One that floats is the one to buy.",
+          "A gaff is for a fish you are keeping, that is too big or too strong for the net. It is not a release tool. If you mostly let fish go, you don't need one.",
+        ],
+        products: ["rapala-floating-fish-gripper-6", "gripper-scale", "shurhold-shur-lok-gaff-hook"],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you land a fish from a pier without a net?",
+        a: "Small ones, by lifting. Anything with weight will tear the hook out or snap the line on the way up. A long-handled net, or a drop net on a rope for high piers, is the answer. We don't stock drop nets.",
+      },
+      {
+        q: "Does net mesh hurt fish?",
+        a: "Knotted nylon does, by stripping the slime coat and splitting fins. Knotless is much better and rubber is best. If you release most fish, mesh type matters more than hoop size.",
+      },
+      {
+        q: "How do I stop lures tangling in the net?",
+        a: "Rubber mesh, mostly. Failing that, net the fish head first so the lure is inside the bag rather than dragged through it, and keep the bag taut rather than letting it billow.",
+      },
+    ],
+    related: ["how-to-keep-fish-fresh", "circle-hook-vs-j-hook"],
+  },
 ];
 
 export const SPECIES: Species[] = [
