@@ -154,10 +154,19 @@ export default function WhatWeDontSellPage() {
           manufacturer doesn't publish it.
         </p>
         <p>
-          We <strong>don't discount branded rods and reels</strong>. Our margin
-          on them doesn't allow it, and pretending otherwise would be a lie you
-          could check in thirty seconds. Terminal tackle is priced at or below
-          manufacturer suggested retail.
+          We <strong>don&apos;t discount branded rods and reels</strong>. Our
+          margin on them doesn&apos;t allow it, and pretending otherwise would
+          be a lie you could check in thirty seconds.
+        </p>
+        <p>
+          We also <strong>make no claim about our prices being low</strong>. This
+          page said until recently that terminal tackle was priced at or below
+          manufacturer suggested retail. That was written without being checked,
+          and it was not true: on our distributor&apos;s own November inventory
+          file, 41 of our 85 tackle listings sit above the retail price it
+          lists. We set our own prices to cover shipping and card fees on small
+          orders, we don&apos;t compare them to anyone else&apos;s, and you
+          should.
         </p>
       </Section>
     </Prose>

@@ -70,10 +70,20 @@ export function GET(): Response {
       "listed here is one we can actually order; anything we cannot source is " +
       "excluded from this file.",
   );
+  // No comparative pricing claim here.
+  //
+  // This block used to read "Terminal tackle is priced at or below
+  // manufacturer suggested retail." That was written on 10 Oct without ever
+  // being checked against a retail figure, and Burch's 2 Nov inventory file
+  // shows it was false: 41 of our 85 Burch listings sit above the retail
+  // price in the distributor's own feed, 18 of them terminal tackle, with the
+  // glow sinker slide at three times it. A false price claim in the one file
+  // written to be read and repeated by assistants is worse than no claim.
   lines.push(
-    "- Terminal tackle is priced at or below manufacturer suggested retail. We " +
-      "do not discount branded rods and reels, because the margin does not " +
-      "allow it. We make no claim to be the cheapest.",
+    "- We are a reseller. We set our own retail prices and do not benchmark " +
+      "them against other shops, so we make no claim about being cheaper " +
+      "than anywhere else. We do not discount branded rods and reels, " +
+      "because the margin does not allow it.",
   );
   lines.push(
     "- Tide predictions, fishing scores and location data are on our sister " +
