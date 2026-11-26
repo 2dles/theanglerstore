@@ -127,20 +127,26 @@ for (const m of enabledMethods()) {
   }
   const fee = m.price * STRIPE_PCT;
   const net = m.price - cost - fee;
-  const bad = net < 0;
+  // Economy below cost is a deliberate policy since 26 Nov 2026 (AJ approved
+  // $6.95 against CWR's $9.95 to get single-item delivered prices near the
+  // big-box stores; see the comment on FLAT_SHIPPING in src/lib/stripe.ts).
+  // Reported, not failed. Any other method below cost still fails.
+  const subsidised = m.id === "economy" && m.price === FLAT_SHIPPING;
+  const bad = net < 0 && !subsidised;
   if (bad) shipFailures++;
   console.log(
-    `${bad ? "FAIL" : "ok  "}  ${m.label.padEnd(10)}` +
+    `${bad ? "FAIL" : net < 0 ? "note" : "ok  "}  ${m.label.padEnd(10)}` +
       ` charge $${m.price.toFixed(2).padStart(6)}` +
       ` cost $${cost.toFixed(2).padStart(6)}` +
       ` card fee $${fee.toFixed(2).padStart(5)}` +
       ` → $${net.toFixed(2).padStart(5)}` +
-      `   ${m.transit.min}-${m.transit.max} business days`,
+      `   ${m.transit.min}-${m.transit.max} business days` +
+      (subsidised && net < 0 ? "   (subsidised by policy)" : ""),
   );
 }
 console.log(
   shipFailures === 0
-    ? "\nEvery shipping method covers its own cost."
+    ? "\nEvery shipping method covers its own cost, except any marked as subsidised by policy."
     : `\n${shipFailures} shipping method(s) sold below cost.`,
 );
 if (shipFailures > 0) process.exit(1);

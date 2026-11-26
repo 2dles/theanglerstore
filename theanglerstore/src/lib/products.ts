@@ -725,7 +725,7 @@ export const PRODUCTS: Product[] = [
     key: "pliers",
     name: "Rapala 8\" Super Stainless Steel Pliers",
     category: "Tools",
-    price: 32.99,
+    price: 26.99,
     tagline: "Stainless, spring-loaded, side cutter",
     blurb:
       "Eight inches of stainless with an internal spring that holds the jaws open, so you can work one-handed while the other hand is busy holding a fish. The side cutter handles line and leader, and there's a lanyard point. Use it, because pliers dropped off a jetty are simply gone.",
@@ -6242,7 +6242,7 @@ export const PRODUCTS: Product[] = [
     key: "gamakatsu-octopus-circle-3-0",
     name: "Gamakatsu Octopus Circle Hook — 3/0, Black Nickel, 6-Pack",
     category: "Terminal Tackle",
-    price: 4.99,
+    price: 5.24,
     tagline: "The one everybody quietly buys",
     blurb:
       "Gamakatsu's steel and their point are the reason this hook costs more than the one next to it, and the reason most serious bait anglers use it anyway. Short shank, offset circle bend, black nickel finish that disappears in the water.",
@@ -6273,7 +6273,7 @@ export const PRODUCTS: Product[] = [
     key: "gamakatsu-octopus-circle-1-0",
     name: "Gamakatsu Octopus Circle Hook — 1/0, Black Nickel, 6-Pack",
     category: "Terminal Tackle",
-    price: 4.99,
+    price: 5.24,
     tagline: "The one everybody quietly buys",
     blurb:
       "Gamakatsu's steel and their point are the reason this hook costs more than the one next to it, and the reason most serious bait anglers use it anyway. Short shank, offset circle bend, black nickel finish that disappears in the water.",

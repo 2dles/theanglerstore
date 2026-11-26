@@ -9,6 +9,7 @@ import {
 } from "@/lib/products";
 import { ProductArt } from "@/components/ProductArt";
 import { AddBundle } from "@/components/AddBundle";
+import { FREE_SHIPPING_OVER } from "@/lib/stripe";
 
 /**
  * The contents of a kit, as pictures.
@@ -149,7 +150,7 @@ export function BundleCard({
             <span className="font-semibold text-gold">
               Save {formatPrice(saving)}
             </span>
-            {price >= 75 && (
+            {price >= FREE_SHIPPING_OVER && (
               <span className="text-ink-faint"> &middot; ships free</span>
             )}
           </p>

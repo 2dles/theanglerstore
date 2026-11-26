@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Prose, Section } from "@/components/Prose";
 import { STANDARD_SHIPS_IN, slowerThanStandard } from "@/lib/products";
-import { FREE_SHIPPING_OVER } from "@/lib/stripe";
+import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "@/lib/stripe";
 import { ZONES, shipsInternationally } from "@/lib/shipping-zones";
 import { SHIPPING_METHODS, enabledMethods } from "@/lib/shipping-methods";
 
 export const metadata = {
   title: "Shipping",
   description:
-    "Free economy shipping over $75, or pay for two-day or overnight at cost. Every service priced, with the delivery window we actually measured.",
+    `Free economy shipping over $${FREE_SHIPPING_OVER}, $${FLAT_SHIPPING.toFixed(2)} below that, or pay for two-day or overnight. Every service priced, with the delivery window we actually measured.`,
   alternates: { canonical: "/shipping" },
 };
 

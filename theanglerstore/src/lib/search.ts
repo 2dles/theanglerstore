@@ -8,6 +8,7 @@ import {
   type Product,
   type Water,
 } from "@/lib/products";
+import { FREE_SHIPPING_OVER } from "@/lib/stripe";
 
 /**
  * CATALOG SEARCH.
@@ -255,8 +256,10 @@ export function searchProducts(query: string): Product[] {
  */
 export const PRICE_BANDS = [
   { id: "under25", label: "Under $25", test: (p: number) => p < 25 },
-  { id: "25to75", label: "$25 – $75", test: (p: number) => p >= 25 && p < 75 },
-  { id: "over75", label: "$75+ · ships free", test: (p: number) => p >= 75 },
+  // Drawn at FREE_SHIPPING_OVER ($60 since 26 Nov). The ids keep their old
+  // names so existing ?price= links still filter.
+  { id: "25to75", label: `$25 – $${FREE_SHIPPING_OVER}`, test: (p: number) => p >= 25 && p < FREE_SHIPPING_OVER },
+  { id: "over75", label: `$${FREE_SHIPPING_OVER}+ · ships free`, test: (p: number) => p >= FREE_SHIPPING_OVER },
 ] as const;
 
 export type PriceBandId = (typeof PRICE_BANDS)[number]["id"];

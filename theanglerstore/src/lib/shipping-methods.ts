@@ -1,4 +1,4 @@
-import { FREE_SHIPPING_OVER } from "@/lib/stripe";
+import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "@/lib/stripe";
 
 /**
  * SHIPPING METHODS
@@ -71,7 +71,11 @@ export const SHIPPING_METHODS: ShippingMethod[] = [
   {
     id: "economy",
     label: "Economy",
-    price: 12.95,
+    // The one exception to "CWR's flat rate plus $3.00": since 26 Nov economy
+    // is charged BELOW cost (FLAT_SHIPPING, $6.95 against $9.95 inbound) to
+    // get the delivered price of a single item near the big-box stores. The
+    // faster services below stay at cost plus $3.
+    price: FLAT_SHIPPING,
     // MEASURED, and the range is geography rather than uncertainty.
     //
     // Ordered Mon 10 Aug 2026, shipped Tue 11 Aug, arrived Sat 22 Aug in

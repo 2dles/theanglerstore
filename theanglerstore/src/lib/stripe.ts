@@ -54,5 +54,14 @@ export function isStripeConfigured(): boolean {
  * the real freight plus Stripe's fixed 30c, and $75 is where a basket can
  * actually carry it.
  */
-export const FREE_SHIPPING_OVER = 75;
-export const FLAT_SHIPPING = 12.95;
+/*
+ * REVISED 26 Nov 2026 (AJ approved): $6.95 under $60, was $12.95 under $75.
+ * Zero sales in three months, and the funnel review found the delivered
+ * price was the problem: $12.95 on a $35 item put us 25-60% above the big-box
+ * stores on identical gear. At $6.95 a CWR single-item order still nets
+ * positive (rod ~$18, pliers ~$4) but we now absorb about $3 of CWR's $9.95
+ * inbound freight below the threshold. Burch freight is still unmeasured.
+ * Every price, label and schema value reads these two constants.
+ */
+export const FREE_SHIPPING_OVER = 60;
+export const FLAT_SHIPPING = 6.95;

@@ -19,7 +19,7 @@ export const metadata = {
     absolute: "TheAnglerStore. Surf & Inshore Fishing Tackle",
   },
   description:
-    "Surf and inshore fishing gear chosen by people who fish the same beaches you do. Free US shipping over $75. Sister site to USTideCharts.",
+    `Surf and inshore fishing gear chosen by people who fish the same beaches you do. Free US shipping over $${FREE_SHIPPING_OVER}. Sister site to USTideCharts.`,
   alternates: { canonical: "/" },
 };
 

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { FREE_SHIPPING_OVER } from "@/lib/stripe";
 
 export const runtime = "nodejs";
 export const alt = "TheAnglerStore. Surf & Inshore Fishing Tackle";
@@ -103,7 +104,7 @@ export default function Image() {
               color: "#9db8d2",
             }}
           >
-            Surf &amp; inshore tackle · Free US shipping over $75
+            Surf &amp; inshore tackle · Free US shipping over ${FREE_SHIPPING_OVER}
           </div>
         </div>
 
