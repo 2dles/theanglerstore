@@ -182,7 +182,7 @@ export default function ShippingPage() {
             United States today, including Alaska and Hawaii.
           </strong>{" "}
           Orders to Alaska and Hawaii are accepted but transit runs longer than
-          the 3–7 day standard, and a few of the bulkier items can&rsquo;t be
+          the {STANDARD_SHIPS_IN} standard, and a few of the bulkier items can&rsquo;t be
           sent there at all, we&rsquo;ll contact you before charging if that
           applies to something in your cart.
         </p>

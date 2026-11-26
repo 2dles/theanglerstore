@@ -37,9 +37,16 @@ export async function sendPush(msg: PushMessage): Promise<boolean> {
   try {
     // JSON publishing (POST to the server root) keeps the title UTF-8 safe;
     // header-based publishing would need ASCII-only titles.
+    // ntfy rate-limits anonymous publishing per IP, and Vercel's outbound IPs
+    // are shared. An access token from a free ntfy account moves the limit to
+    // that account instead, so set NTFY_TOKEN if test pushes ever go missing.
+    const token = process.env.NTFY_TOKEN;
     const res = await fetch(server, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify({
         topic,
         title: msg.title,

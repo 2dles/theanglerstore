@@ -37,7 +37,7 @@ import { getWalkthrough } from "@/lib/walkthroughs";
 // never follow a client boundary and leak dealer cost into a JS chunk.
 import { mpnOf, upcOf } from "@/lib/supplier";
 import { tideLinkFor } from "@/lib/tide-links";
-import { FREE_SHIPPING_OVER } from "@/lib/stripe";
+import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "@/lib/stripe";
 
 /**
  * THE URL CONTRACT.
@@ -274,19 +274,35 @@ export default async function ProductPage({
             and the price. Name and price go first on small screens; the
             full buy box (with the real H1) stays beside the image on lg+.
             aria-hidden so screen readers do not hear the name twice. */}
-        <div className="mb-4 lg:hidden" aria-hidden="true">
-          <p className="text-2xl font-semibold leading-tight tracking-tight">
-            {product.name}
-          </p>
-          {sourced && (
-            <p className="tnum mt-1 text-xl font-semibold">
-              {formatPrice(product.price)}
-              {product.compareAt && (
-                <span className="tnum ml-2 text-base font-normal text-ink-faint line-through">
-                  {formatPrice(product.compareAt)}
-                </span>
-              )}
+        <div className="mb-4 lg:hidden">
+          <div aria-hidden="true">
+            <p className="text-2xl font-semibold leading-tight tracking-tight">
+              {product.name}
             </p>
+            {sourced && (
+              <p className="tnum mt-1 text-xl font-semibold">
+                {formatPrice(product.price)}
+                {product.compareAt && (
+                  <span className="tnum ml-2 text-base font-normal text-ink-faint line-through">
+                    {formatPrice(product.compareAt)}
+                  </span>
+                )}
+              </p>
+            )}
+          </div>
+          {/* Add to cart sat about 1,000px down on a phone, under the image,
+              the tagline and the blurb. The buy box below keeps its own
+              button for large screens and for anyone who reads first. */}
+          {stocked && (
+            <div className="mt-3">
+              <p className="mb-3 text-sm text-ink-dim">
+                Ships in {product.shipsIn} ·{" "}
+                {product.price >= FREE_SHIPPING_OVER
+                  ? "ships free"
+                  : `$${FLAT_SHIPPING.toFixed(2)} shipping, free over $${FREE_SHIPPING_OVER}`}
+              </p>
+              <AddToCart productKey={product.key} />
+            </div>
           )}
         </div>
 
@@ -362,7 +378,7 @@ export default async function ProductPage({
                 In stock at our distributor · ships in {product.shipsIn} ·{" "}
                 {product.price >= FREE_SHIPPING_OVER
                   ? "ships free"
-                  : `free shipping over $${FREE_SHIPPING_OVER}`}
+                  : `$${FLAT_SHIPPING.toFixed(2)} shipping, free over $${FREE_SHIPPING_OVER}`}
               </p>
             ) : sourced ? (
               <p className="mt-3 flex items-center gap-2 text-sm text-ink-dim">
@@ -458,7 +474,13 @@ export default async function ProductPage({
                 {product.specs.map((s) => (
                   <div key={s.label} className="flex justify-between gap-6 py-2 text-sm">
                     <dt className="text-ink-faint">{s.label}</dt>
-                    <dd className="tnum text-right text-ink-dim">{s.value}</dd>
+                    <dd className="tnum text-right text-ink-dim">
+                      {/* The catalogue's spec rows still carry the old
+                          unmeasured "3–7 business days"; the measured window
+                          lives in product.shipsIn, which the buy box and
+                          checkout use. Show one number, not two. */}
+                      {s.label === "Ships in" ? product.shipsIn : s.value}
+                    </dd>
                   </div>
                 ))}
               </dl>

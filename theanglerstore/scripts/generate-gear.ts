@@ -22,13 +22,20 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  activeBundles,
+  bundleItems,
+  bundlePrice,
+  bundleSaving,
   getProduct,
+  inStock,
   indexed,
   isSourced,
   speciesOf,
   waterOf,
+  type Bundle,
   type Product,
 } from "../src/lib/products";
+import { FREE_SHIPPING_OVER } from "../src/lib/stripe";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -79,7 +86,24 @@ const NO_EQUIVALENT: Record<string, string> = {
  * above, drawn from products that are relevant almost anywhere saltwater.
  */
 const MIN_CARDS = 3;
-const BACKFILL = ["braided-line", "pliers", "landing-net", "circle-hooks", "tackle-bag"];
+const BACKFILL = ["pliers", "landing-net", "circle-hooks", "tackle-bag"];
+
+/**
+ * In the catalog, never on a tide-page card.
+ *
+ * The 26 Nov funnel review priced these against the big retailers: the same
+ * Sufix 832 spool was $27.49 at Walmart against our $34.99, and the same
+ * Coleman backpack cooler $38.99 shipped free against our $48.49 plus
+ * shipping. A card for an item a reader can get cheaper and sooner elsewhere
+ * spends the one slot we have on a sale we cannot win. They stay in the
+ * store and in kits; they just aren't what we lead with.
+ */
+const NOT_ON_CARDS: ReadonlySet<string> = new Set(["braided-line", "cooler"]);
+
+/** A product we can show on a card today: sourced, in stock, not held back. */
+function cardable(p: Product): boolean {
+  return inStock(p) && !NOT_ON_CARDS.has(p.key);
+}
 
 /**
  * USTIDECHARTS SPECIES SLUG -> THE STORE'S OWN SPECIES TERMS.
@@ -139,7 +163,7 @@ const PER_SPECIES = 8;
 
 function keysForSpecies(terms: string[]): string[] {
   const wanted = new Set(terms.map((t) => t.toLowerCase()));
-  const salt = indexed().filter((p) => waterOf(p) !== "fresh");
+  const salt = indexed().filter((p) => waterOf(p) !== "fresh" && cardable(p));
   // Tagged for this species...
   const pool = salt.filter((p) => speciesOf(p).some((s) => wanted.has(s.toLowerCase())));
   // ...falling back to anything that works anywhere in salt. Rockfish and
@@ -260,6 +284,15 @@ for (const [legacy, real] of Object.entries(REQUESTS)) {
         `recommend a product the store's own checkout refuses.`,
     );
   }
+  if (!cardable(p)) {
+    // Out of stock (or held back, above): the key resolves to nothing and the
+    // card doesn't render, exactly like NO_EQUIVALENT. It comes back on the
+    // next regeneration after Burch or CWR restock it.
+    report.push(
+      `  ${legacy.padEnd(15)} -> ${real.padEnd(24)} SKIPPED — ${inStock(p) ? "held back from cards" : "out of stock"}`,
+    );
+    continue;
+  }
   const art = ART[p.category] ?? ART_FALLBACK;
   const quoted = /^[a-z][a-z0-9]*$/.test(legacy) ? legacy : `"${legacy}"`;
   entries.push(
@@ -286,6 +319,88 @@ report.push(`  BY_SPECIES: ${Object.keys(BY_SPECIES).length} species mapped, ${O
 for (const [slug, keys] of Object.entries(BY_SPECIES)) {
   report.push(`    ${slug.padEnd(18)} ${keys.length} keys — ${keys.slice(0, 4).join(", ")}`);
 }
+
+/**
+ * KITS ON TIDE PAGES.
+ *
+ * Every saltwater kit is over the free-shipping line, which makes a kit the
+ * one offer where our delivered price holds up against a big-box store: a
+ * $35 single item becomes $48 with shipping, a kit ships free and saves 12%.
+ * So the tide page leads with one kit, chosen from the page's species.
+ *
+ * This table is the merchandising call (which kit to show where), not a
+ * claim the page prints. The strip shows the kit's own name, first sentence
+ * and price from products.ts, nothing written here. A species not listed
+ * falls through to DEFAULT_KIT. Kits that are withdrawn (activeBundles())
+ * are never emitted, and a species pointing at one falls through too.
+ */
+const KIT_FOR_SPECIES: Record<string, string> = {
+  // Open beach: long rod, bank sinkers, circle hooks.
+  "striped-bass": "surf-starter",
+  "striped-bass-atlantic": "surf-starter",
+  surfperch: "surf-starter",
+  "redtail-surfperch": "surf-starter",
+  corbina: "surf-starter",
+  halibut: "surf-starter",
+  pompano: "surf-starter",
+  whiting: "surf-starter",
+  "black-drum": "surf-starter",
+  bluefish: "surf-starter",
+  "atlantic-croaker": "surf-starter",
+  // Bays, jetties, docks: the 7 ft combo, leader, octopus circles, a net.
+  "calico-bass": "bay-jetty",
+  "spotted-bay-bass": "bay-jetty",
+  "leopard-shark": "bay-jetty",
+  redfish: "bay-jetty",
+  "speckled-trout": "bay-jetty",
+  snook: "bay-jetty",
+  sheepshead: "bay-jetty",
+  "mangrove-snapper": "bay-jetty",
+  tautog: "bay-jetty",
+  "black-sea-bass": "bay-jetty",
+  scup: "bay-jetty",
+  "summer-flounder": "bay-jetty",
+  "southern-flounder": "bay-jetty",
+  "flounder-gulf": "bay-jetty",
+  "winter-flounder": "bay-jetty",
+  weakfish: "bay-jetty",
+  // Hard bottom from a boat or a deep jetty.
+  rockfish: "rockfish-ling",
+  lingcod: "rockfish-ling",
+  cabezon: "rockfish-ling",
+  // Trolling.
+  salmon: "salmon-troll",
+  "salmon-ak": "salmon-troll",
+};
+/** "You already own a rod. This is everything else" fits almost anywhere. */
+const DEFAULT_KIT = "beach-day";
+
+function kitBlurb(b: Bundle): string {
+  const first = b.blurb.split(/(?<=[.!?])\s+(?=[A-Z"“])/)[0]?.trim() ?? b.tagline;
+  return first.length <= 220 ? first : b.tagline;
+}
+
+const live = activeBundles().filter((b) => b.id !== "bass-day");
+const kitEntries = live.map((b) => {
+  const price = bundlePrice(b);
+  return (
+    `  "${b.id}": {\n` +
+    `    id: "${b.id}",\n` +
+    `    name: "${esc(b.name)}",\n` +
+    `    blurb: "${esc(kitBlurb(b))}",\n` +
+    `    pieces: ${bundleItems(b).length},\n` +
+    `    price: ${price.toFixed(2)},\n` +
+    `    saving: ${bundleSaving(b).toFixed(2)},\n` +
+    `    shipsFree: ${price >= FREE_SHIPPING_OVER},\n` +
+    `  },`
+  );
+});
+const liveIds = new Set(live.map((b) => b.id));
+const kitMap = Object.fromEntries(
+  Object.entries(KIT_FOR_SPECIES).filter(([, id]) => liveIds.has(id)),
+);
+report.push("");
+report.push(`  KITS: ${live.map((b) => `${b.id} $${bundlePrice(b).toFixed(2)}`).join(", ")}`);
 
 const stamp = new Date().toISOString().slice(0, 10);
 const out = `// ─────────────────────────────────────────────────────────────────────────────
@@ -352,6 +467,42 @@ export const UNAVAILABLE: readonly string[] = ${JSON.stringify(Object.keys(NO_EQ
  * told it was chosen for bonefish.
  */
 export const BY_SPECIES: Record<string, string[]> = ${JSON.stringify(BY_SPECIES, null, 2)};
+
+export interface Kit {
+  /** The store's bundle id. Resolves at theanglerstore.com/bundles#<id>. */
+  id: string;
+  name: string;
+  /** The kit's own first sentence, from the store catalog. */
+  blurb: string;
+  pieces: number;
+  price: number;
+  saving: number;
+  shipsFree: boolean;
+}
+
+/** Kits on sale today, priced exactly as the store's cart prices them. */
+export const KITS: Record<string, Kit> = {
+${kitEntries.join("\n")}
+};
+
+const KIT_FOR_SPECIES: Record<string, string> = ${JSON.stringify(kitMap, null, 2)};
+const DEFAULT_KIT = ${JSON.stringify(liveIds.has(DEFAULT_KIT) ? DEFAULT_KIT : null)};
+
+export function kitUrl(k: Kit): string {
+  return \`\${STORE}/bundles?utm_source=ustidecharts&utm_medium=kit#\${k.id}\`;
+}
+
+/**
+ * The one kit to show on a page: the first of its species (pass them most
+ * active first) that has a kit, else the default. null if none is on sale.
+ */
+export function kitFor(speciesKeys: string[]): Kit | null {
+  for (const s of speciesKeys) {
+    const id = KIT_FOR_SPECIES[s];
+    if (id && KITS[id]) return KITS[id];
+  }
+  return DEFAULT_KIT ? KITS[DEFAULT_KIT] ?? null : null;
+}
 
 /** Relevant almost anywhere saltwater; tops a list back up when one drops out. */
 const BACKFILL: readonly string[] = ${JSON.stringify(BACKFILL)};

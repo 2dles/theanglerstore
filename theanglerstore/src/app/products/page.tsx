@@ -7,7 +7,7 @@ import { ProductFinder } from "@/components/ProductFinder";
 export const metadata = {
   title: "All Gear: Surf & Inshore Fishing Tackle",
   description:
-    "Every product we carry: braid and fluorocarbon leader, jigs, landing nets, pliers, tackle packs and coolers. Real gear from US distributors, shipped in 3-7 business days.",
+    "Every product we carry: braid and fluorocarbon leader, jigs, landing nets, pliers, tackle packs and coolers. Real gear from US distributors, delivered in 3–10 business days.",
   alternates: { canonical: "/products" },
 };
 
