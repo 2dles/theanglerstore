@@ -40,10 +40,10 @@ export const SUPPLIERS: Record<
     orderUrl: string;
     /**
      * Inbound freight we pay per supplier order, used for margin estimates.
-     * CWR bills a real inbound charge. Burch charges no per-order fee, no
-     * minimum and no markup on shipping — we paid a one-time $199 membership
-     * instead — so their marginal freight is folded into the customer's
-     * shipping rather than sitting on top of it.
+     * CWR bills a flat inbound charge. Burch has no per-order fee and no
+     * minimum (we paid a one-time $199 membership), but it DOES charge carrier
+     * shipping on every order. This was modelled as $0 until 26 Nov 2026,
+     * when their checkout was quoted to Sebastopol, CA (see burch below).
      */
     freight: number;
     /**
@@ -76,8 +76,17 @@ export const SUPPLIERS: Record<
   burch: {
     name: "Burch Fishing Tackle",
     orderUrl: "https://burchfishingtackle.com",
-    freight: 0,
-    howToOrder: "Order by SKU on their storefront. No minimum, no per-order fee.",
+    // MEASURED 26 Nov 2026 from Burch's own checkout, shipping to Sebastopol,
+    // CA (Burch ships from Florence, AL), cheapest option USPS Ground
+    // Advantage, 5 business days: a 6-ct hook pack $8.62; a 20 ct pack of
+    // 4 oz bank sinkers (5 lb), the 10 ft FT Surf rod (10 lb) and the 8 ft
+    // D-Wave combo (20 lb) all $16.58. UPS Ground ran $11.09 to $39.36.
+    // $16.58 is used as the per-order figure: almost everything we sell
+    // from Burch is at or above the sinker pack's weight, and the West
+    // Coast is the far end of their range, so this is the cautious number.
+    freight: 16.58,
+    howToOrder:
+      "Order by SKU on their storefront. No minimum, no per-order fee; carrier shipping is charged at checkout (about $8.62 small, $16.58 for 5 lb and up, to CA).",
   },
 };
 
@@ -359,8 +368,8 @@ const SUPPLIER: Record<string, SupplierItem> = {
   "daiwa-laguna-ul": { sku: "LAG662ULFS", mfgPart: "LAG662ULFS", cost: 29.91, supplier: "burch" },
 
   // ── Added 23 Sep 2026. Burch Fishing Tackle, from their full product feed.
-  // Burch charge no per-order freight and their storefront prices ARE our
-  // dealer cost, verified by matching the Daiwa FT Surf 10' at $22.33 against
+  // Burch charge no per-order FEE (shipping is extra, see SUPPLIERS.burch)
+  // and their storefront prices ARE our dealer cost, verified by matching the Daiwa FT Surf 10' at $22.33 against
   // the figure already recorded above. SKU and manufacturer part are the same
   // string on their system, so both columns match.
   "sinker-slide-glow": { sku: "CC-SNKSLIDE", mfgPart: "CC-SNKSLIDE", cost: 1.06, supplier: "burch" },

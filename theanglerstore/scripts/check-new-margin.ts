@@ -8,9 +8,11 @@
  */
 import { PRODUCTS, isSourced } from "../src/lib/products";
 import { supplierFor, supplierIdOf, SUPPLIERS } from "../src/lib/supplier";
-import { FREE_SHIPPING_OVER } from "../src/lib/stripe";
+import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "../src/lib/stripe";
 
-const FLAT = 12.95;
+// Was a hard-coded 12.95, which kept reporting the old shipping charge after
+// it changed. Reads the live constant now.
+const FLAT = FLAT_SHIPPING;
 let bad = 0, thin = 0;
 const rows: string[] = [];
 
