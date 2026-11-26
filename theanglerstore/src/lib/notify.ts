@@ -88,6 +88,35 @@ function keyFor(description: string): string | null {
   return null;
 }
 
+export function isEmailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY && process.env.ORDER_NOTIFICATION_EMAIL);
+}
+
+/**
+ * A clearly-labelled test through the same Resend path as real orders, so the
+ * alert chain can be checked from /admin without placing an order.
+ */
+export async function sendTestEmail(): Promise<void> {
+  const to = process.env.ORDER_NOTIFICATION_EMAIL;
+  const from = process.env.RESEND_FROM_EMAIL ?? "orders@theanglerstore.com";
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !to) throw new Error("RESEND_API_KEY or ORDER_NOTIFICATION_EMAIL missing");
+
+  const resend = new Resend(apiKey);
+  const { error } = await resend.emails.send({
+    from,
+    to: [to],
+    subject: "TEST: TheAnglerStore order alert",
+    text: `This is a test from theanglerstore.com/admin. No order was placed.
+
+If you got this, real order emails will reach this inbox too. They come from the
+same address with a subject starting "New order". To make sure your phone
+buzzes for them, a Gmail filter on this sender set to "Categorize as: Primary"
+and "Always mark as important" helps; Gmail otherwise files them under Updates.`,
+  });
+  if (error) throw new Error(`Resend: ${error.message}`);
+}
+
 export async function sendOrderEmail(order: OrderEmail): Promise<void> {
   const to = process.env.ORDER_NOTIFICATION_EMAIL;
   const from = process.env.RESEND_FROM_EMAIL ?? "orders@theanglerstore.com";

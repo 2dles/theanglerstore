@@ -9,6 +9,8 @@ import {
 import { recentOrders, isStripeConfigured } from "@/lib/orders";
 import { getProduct, formatPrice } from "@/lib/products";
 import { supplierFor } from "@/lib/supplier";
+import { isEmailConfigured } from "@/lib/notify";
+import { isPushConfigured } from "@/lib/push";
 
 export const metadata = {
   title: "Admin",
@@ -99,11 +101,15 @@ function pageLabel(path: string): string {
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ days?: string }>;
+  searchParams: Promise<{
+    days?: string;
+    alert_email?: string;
+    alert_push?: string;
+  }>;
 }) {
   if (!(await isAuthed())) redirect("/admin/login");
 
-  const { days: dRaw } = await searchParams;
+  const { days: dRaw, alert_email, alert_push } = await searchParams;
   const days = RANGES.includes(Number(dRaw) as (typeof RANGES)[number])
     ? Number(dRaw)
     : 30;
@@ -219,6 +225,40 @@ export default async function AdminPage({
           </div>
         </>
       )}
+
+      {/* ── order alerts ────────────────────────────────────────── */}
+      <div id="alerts" className="card mt-12 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink-faint">
+              Order alerts
+            </h2>
+            <p className="mt-1.5 text-sm text-ink-dim">
+              Email: {isEmailConfigured() ? "on" : "not set up"} · Phone push
+              (ntfy): {isPushConfigured() ? "on" : "not set up"}
+            </p>
+          </div>
+          <form action="/api/admin/test-alert" method="POST">
+            <button type="submit" className="btn">
+              Send test alert
+            </button>
+          </form>
+        </div>
+        {alert_email && (
+          <p className="mt-3 text-sm">
+            Test sent. Email:{" "}
+            <strong>{alert_email === "ok" ? "sent" : "failed (check Resend)"}</strong>
+            {" · "}Push:{" "}
+            <strong>
+              {alert_push === "ok"
+                ? "sent"
+                : alert_push === "off"
+                  ? "not set up"
+                  : "failed"}
+            </strong>
+          </p>
+        )}
+      </div>
 
       {/* ── orders ──────────────────────────────────────────────── */}
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Orders</h2>

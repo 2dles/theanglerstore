@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
-import { sendOrderEmail } from "@/lib/notify";
+import { sendOrderEmail, type OrderEmail } from "@/lib/notify";
+import { orderPush, sendPush } from "@/lib/push";
 import { STORE_ID } from "@/app/api/checkout/route";
 
 export const runtime = "nodejs";
@@ -63,6 +64,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ received: true, ignored: true });
   }
 
+  let order: OrderEmail;
   try {
     const stripe = getStripe();
     // The session object on the event doesn't include line items — fetch them.
@@ -70,7 +72,7 @@ export async function POST(req: Request) {
       limit: 100,
     });
 
-    await sendOrderEmail({
+    order = {
       sessionId: session.id,
       email: session.customer_details?.email ?? null,
       name: session.customer_details?.name ?? null,
@@ -95,13 +97,31 @@ export async function POST(req: Request) {
         amountTotal: li.amount_total ?? 0,
       })),
       metadata: session.metadata ?? {},
-    });
+    };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    console.error("[webhook] fulfillment email failed:", message);
+    console.error("[webhook] could not read the order from Stripe:", message);
+    return NextResponse.json({ error: "Order lookup failed." }, { status: 500 });
+  }
+
+  let emailSent = true;
+  try {
+    await sendOrderEmail(order);
+  } catch (err) {
+    emailSent = false;
+    console.error(
+      "[webhook] fulfillment email failed:",
+      err instanceof Error ? err.message : String(err),
+    );
+  }
+
+  // The phone push goes out either way; if the email failed it says so, so
+  // the order is still seen while Stripe retries the email.
+  await sendPush(orderPush({ ...order, emailSent }));
+
+  if (!emailSent) {
     // Return 500 so Stripe retries — a missed order email means a missed order.
     return NextResponse.json({ error: "Notification failed." }, { status: 500 });
   }
-
   return NextResponse.json({ received: true });
 }
