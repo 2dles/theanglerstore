@@ -8839,12 +8839,20 @@ export function isSourced(p: Product | string): boolean {
  * likely back within weeks, replace their copy with "we can't get one", and
  * break the bass-day bundle and two guides that reference them.
  *
- * Set from Burch Fishing Tackle's 2 Nov 2026 inventory file, cross-checked
- * against their live Shopify JSON — both sources agreed on all seven. Delete
- * a key the moment the next inventory file shows stock against its SKU;
- * scripts/check-stock.ts prints exactly which lines to remove.
+ * First set from Burch Fishing Tackle's 2 Nov 2026 inventory file,
+ * cross-checked against their live Shopify JSON — both sources agreed on all
+ * seven. Delete a key the moment the next inventory file shows stock against
+ * its SKU; scripts/check-stock.ts prints exactly which lines to remove.
+ *
+ * Re-read against the 24 Nov 2026 file on 26 Nov. None of the first seven
+ * has come back. Six more have no quantity in the file, and the live
+ * storefront (checked per variant SKU on 26 Nov) says two further ones sold
+ * through after the file was cut. A key goes in if EITHER source says none:
+ * the file is two days old by the time we read it, and a wrong "out" costs a
+ * sale where a wrong "in" takes money for something that cannot ship.
  */
 export const OUT_OF_STOCK: ReadonlySet<string> = new Set([
+  // Out since the 2 Nov file, still out on 24 Nov.
   "abu-max-x-combo",
   "okuma-tundra-7",
   "powerbait-chigger-craw",
@@ -8852,6 +8860,19 @@ export const OUT_OF_STOCK: ReadonlySet<string> = new Set([
   "sabiki-6",
   "zoom-fluke-smokin-shad",
   "zoom-trick-worm-wrt",
+  // No quantity in the 24 Nov file; live storefront agrees.
+  "bank-sinker-3oz",
+  "yamamoto-senko-gp",
+  "zman-big-trd-gp",
+  "zman-finesse-shroomz",
+  "zman-shroomz-weedless",
+  // No quantity in the 24 Nov file, but the live storefront showed it
+  // available on 26 Nov. Held out until the two agree.
+  "strike-king-tungsten-weight-18",
+  // In the 24 Nov file (5 and 1 on hand) but unavailable on the live
+  // storefront on 26 Nov.
+  "zman-big-trd-bb",
+  "booyah-super-shad",
 ]);
 
 /** Can a customer actually put this in a cart today? */
