@@ -38,6 +38,7 @@ import { getWalkthrough } from "@/lib/walkthroughs";
 import { mpnOf, upcOf } from "@/lib/supplier";
 import { tideLinkFor } from "@/lib/tide-links";
 import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "@/lib/stripe";
+import { SMALL_ITEM_UNDER, SMALL_ORDER_MINIMUM, isSmallItem } from "@/lib/small-order";
 
 /**
  * THE URL CONTRACT.
@@ -391,6 +392,13 @@ export default async function ProductPage({
             ) : (
               <p className="mt-2 text-sm text-ink-faint">
                 Pricing shown is indicative until we confirm a supplier.
+              </p>
+            )}
+
+            {stocked && isSmallItem(product.price) && (
+              <p className="mt-3 text-sm text-ink-dim">
+                Under ${SMALL_ITEM_UNDER}, so it ships with a bigger order: a cart
+                of only small items needs ${SMALL_ORDER_MINIMUM} to check out.
               </p>
             )}
 

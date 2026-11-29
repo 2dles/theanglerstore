@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Prose, Section } from "@/components/Prose";
 import { STANDARD_SHIPS_IN, slowerThanStandard } from "@/lib/products";
 import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "@/lib/stripe";
+import { SMALL_ITEM_UNDER, SMALL_ORDER_MINIMUM } from "@/lib/small-order";
 import { ZONES, shipsInternationally } from "@/lib/shipping-zones";
 import { SHIPPING_METHODS, enabledMethods } from "@/lib/shipping-methods";
 
@@ -22,15 +23,18 @@ export default function ShippingPage() {
   return (
     <Prose
       title="Shipping"
-      updated="August 2026"
+      updated="November 2026"
       intro={`Economy is ${STANDARD_SHIPS_IN} and free over $${FREE_SHIPPING_OVER}. If you need it sooner, faster services are offered at checkout at what they cost us. Everything ships from a US warehouse, nothing on this site comes from overseas.`}
     >
       <Section heading="Rates">
         <p>
-          Four services. Each is priced at what our distributor charges us plus
-          $3.00, which covers the card fee and the handling. We do not make
-          money on shipping, and we are not going to pretend the fast ones are
-          cheap.
+          Economy is ${FLAT_SHIPPING.toFixed(2)}, which is less than our
+          distributors charge us to send it: we cut it in November 2026 so a
+          single item doesn&rsquo;t cost a third more than its price to get
+          to you. The faster services are priced at what our distributor
+          charges us plus $3.00, which covers the card fee and the handling.
+          We do not make money on shipping, and we are not going to pretend the
+          fast ones are cheap.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[26rem] text-left text-sm">
@@ -76,6 +80,13 @@ export default function ShippingPage() {
           One rate per order regardless of how many items are in it, which is
           why it&rsquo;s worth adding the small stuff (hooks, leader, rigs) to
           an order rather than buying them on their own.
+        </p>
+        <p>
+          <strong className="text-ink">Small items ship with a bigger order.</strong>{" "}
+          If everything in your cart is under ${SMALL_ITEM_UNDER}, the cart
+          needs ${SMALL_ORDER_MINIMUM} of goods before it can check out. A
+          single hook pack costs us more to send than it sells for. Any one
+          item at ${SMALL_ITEM_UNDER} or more lifts the minimum.
         </p>
         <p>
           The free-shipping threshold applies to Economy. An upgrade is charged

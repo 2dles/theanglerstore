@@ -16,6 +16,7 @@ import {
 } from "@/lib/shipping-zones";
 import { enabledMethods, priceForMethod } from "@/lib/shipping-methods";
 import type { Attribution } from "@/lib/attribution";
+import { SMALL_ITEM_UNDER, smallOrderShortfall } from "@/lib/small-order";
 
 export const runtime = "nodejs";
 
@@ -197,6 +198,18 @@ export async function POST(req: Request) {
       discounted += take;
     }
     push(qty - discounted, product.price, null);
+  }
+
+  // Small-order minimum (src/lib/small-order.ts). The cart explains it and
+  // disables checkout; this is the enforcement, from the server's own subtotal.
+  const shortfall = smallOrderShortfall(merged, subtotal);
+  if (shortfall > 0) {
+    return NextResponse.json(
+      {
+        error: `Items under $${SMALL_ITEM_UNDER} ship with a bigger order: add $${shortfall.toFixed(2)} more, or anything $${SMALL_ITEM_UNDER} and up, to check out.`,
+      },
+      { status: 400 },
+    );
   }
 
   /*

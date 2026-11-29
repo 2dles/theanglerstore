@@ -9108,13 +9108,20 @@ function collidingBlurbs(): Set<string> {
  *   2. Complete. A kit that leaves out the sinker is not a kit, it's a coupon.
  *   3. Profitable at the discount. See the note under DISCOUNT below. This is
  *      the part that is easy to get wrong and expensive to get wrong.
+ *   4. From ONE distributor. Each supplier ships its part of an order
+ *      separately and bills us for it (CWR $9.95, Burch $16.58 measured 26
+ *      Nov 2026), so a kit that mixes them pays two inbound legs. On 26 Nov
+ *      five of six kits mixed them and four fell below the floor, two at a
+ *      loss. Rebuilt 28 Nov (AJ approved): rod kits are all Burch, which has
+ *      the combos and terminal tackle but no braid, pliers or nets, so they
+ *      carry monofilament; the rockfish kit is all CWR.
  *
  * DISCOUNT
  *
  * Every bundle is 12%, deliberately one number rather than a per-kit rate, so
  * the offer can be stated once and is the same wherever it appears. But 12% is
  * not free: under dropship every order carries roughly $10 of inbound freight
- * plus Stripe's cut, and above $75 we stop charging shipping and absorb that
+ * plus Stripe's cut, and above $60 we stop charging shipping and absorb that
  * freight ourselves. A kit made of low-margin parts can clear $75, give away
  * the shipping, take 12% off the top and net two dollars.
  *
@@ -9157,13 +9164,13 @@ export const BUNDLES: readonly Bundle[] = [
     name: "The Surf Starter",
     tagline: "Everything to fish a beach, starting from nothing",
     blurb:
-      "A rod, a reel, line, hooks, weight and the pliers to get the hook back. If you have never fished the surf and own none of it, this is the whole list. The 8 ft D-Wave is the one we hand people first: long enough to clear the shorebreak, short enough to cast all day without wrecking your shoulder.",
+      "A rod, a reel, line, hooks, weight and swivels. If you have never fished the surf and own none of it, this is the whole list. The 8 ft D-Wave is the one we hand people first: long enough to clear the shorebreak, short enough to cast all day without wrecking your shoulder. The line is 20 lb monofilament rather than braid, which is cheaper to lose while you learn, and the whole kit ships in one box from one warehouse.",
     keys: [
       "dwave-combo-8",
-      "braided-line",
+      "vicious-mono-20",
       "circle-hooks",
       "bank-sinker-4oz",
-      "pliers",
+      "mustad-barrel-swivel-4",
     ],
     discount: 0.12,
     minItems: 4,
@@ -9173,10 +9180,10 @@ export const BUNDLES: readonly Bundle[] = [
     name: "The Big Surf Kit",
     tagline: "Distance casting, heavy water, bait that has to stay put",
     blurb:
-      "The same idea as the Starter, built heavier. A 10 ft rod to get a bait past the second bar, hi-vis braid so you can see where your line is sitting in the wash, and 6 oz sinkers because on a moving tide 4 oz walks. For striper, sturgeon and anywhere the water is doing the work.",
+      "The same idea as the Starter, built heavier. A 10 ft rod to get a bait past the second bar, 6 oz sinkers because on a moving tide 4 oz walks, and swivels rated well past what you'll put on them. Spooled with 20 lb mono, the heaviest line on Daiwa's own capacity chart for this reel. For striper, sturgeon and anywhere the water is doing the work.",
     keys: [
       "dwave-combo-10",
-      "braid-hivis",
+      "vicious-mono-20",
       "bank-sinker-6oz",
       "circle-hooks",
       "mustad-barrel-swivel-2-0",
@@ -9187,50 +9194,51 @@ export const BUNDLES: readonly Bundle[] = [
   {
     id: "beach-day",
     name: "The Beach Day Kit",
-    tagline: "You already own a rod. This is everything else",
+    tagline: "You already own a rod. This is what goes on the end of it",
     blurb:
-      "Braid, circle hooks, 4 oz bank sinkers, pliers and a net. The consumables and the two tools a surf session actually turns on, with no rod in the box because you have one. This is the old Surf Starter, brought up to date with weight in it, which it always should have had.",
+      "A spool of 25 lb mono, two sizes of circle hook (a 4/0 fifty-pack, and 6/0s for bigger baits), 4 oz bank sinkers, sinker slides and swivels. The consumables a surf session goes through, with no rod in the box because you have one, and all of it from one warehouse so it ships as one parcel.",
     keys: [
-      "braided-line",
+      "vicious-mono-25",
       "circle-hooks",
+      "circle-hook-6-0",
       "bank-sinker-4oz",
-      "pliers",
-      "landing-net",
+      "sinker-slide-boss",
+      "mustad-barrel-swivel-4",
     ],
     discount: 0.12,
-    minItems: 4,
+    minItems: 5,
   },
   {
     id: "bay-jetty",
     name: "The Bay & Jetty Kit",
-    tagline: "Structure, shorter casts, fish with teeth",
+    tagline: "Structure, shorter casts, bait you catch yourself",
     blurb:
-      "A 7 ft combo you can work along a wall without catching the rocks behind you, 15 lb low-vis braid, a titanium leader for anything that bites through mono, small circle hooks and a net. Rock cod, perch, mackerel and whatever else is holding on the structure.",
+      "A 7 ft combo you can work along a wall without catching the rocks behind you, 20 lb mono for the reel, 20 lb fluorocarbon-coated line for tying leaders, small circle hooks, swivels, and a sabiki rig to catch your own bait off the pilings. Rock cod, perch, mackerel and whatever else is holding on the structure.",
     keys: [
       "dwave-combo-7",
-      "sufix-832-advanced-superline-braid-15lb-low-",
-      "vmc-titanium-leader-7-strand-30lb-12",
+      "vicious-mono-20",
+      "floroclear-20",
       "gamakatsu-octopus-circle-3-0",
-      "landing-net",
+      "mustad-barrel-swivel-4",
+      "sabiki-4",
     ],
     discount: 0.12,
-    minItems: 4,
+    minItems: 5,
   },
   {
     id: "rockfish-ling",
     name: "The Rockfish & Lingcod Kit",
     tagline: "Straight down, over hard bottom",
     blurb:
-      "Two weights of vertical jig, hi-vis braid so you can tell what your line is doing in 200 ft of water, a swivel rated well past what you'll put on it, and a net. Drop it, work it off the bottom, hang on. Bring more jigs than you think you need, because the bottom keeps some.",
+      "Two weights of vertical jig, hi-vis braid so you can tell what your line is doing in 200 ft of water, and a net. Drop it, work it off the bottom, hang on. Bring more jigs than you think you need, because the bottom keeps some.",
     keys: [
       "jig-assort",
       "jig-mid",
       "braid-hivis",
-      "mustad-barrel-swivel-2-0",
       "landing-net",
     ],
     discount: 0.12,
-    minItems: 4,
+    minItems: 3,
   },
   {
     id: "salmon-troll",

@@ -15,6 +15,7 @@ import {
   getProduct,
 } from "@/lib/products";
 import { FLAT_SHIPPING, FREE_SHIPPING_OVER } from "@/lib/stripe";
+import { SMALL_ITEM_UNDER, SMALL_ORDER_MINIMUM, smallOrderShortfall } from "@/lib/small-order";
 
 function CancelNotice() {
   const params = useSearchParams();
@@ -60,6 +61,7 @@ function CartInner() {
   const shipping = discountedSubtotal >= FREE_SHIPPING_OVER ? 0 : FLAT_SHIPPING;
   const total = discountedSubtotal + shipping;
   const toFreeShipping = FREE_SHIPPING_OVER - discountedSubtotal;
+  const smallShortfall = smallOrderShortfall(lines, discountedSubtotal);
 
   return (
     <>
@@ -236,9 +238,30 @@ function CartInner() {
             </p>
           )}
 
-          <Link href="/checkout" className="btn btn-primary mt-5 w-full">
-            Checkout
-          </Link>
+          {smallShortfall > 0 ? (
+            <div className="mt-5">
+              <p className="rounded-xl border border-line bg-card/60 p-3 text-sm leading-relaxed text-ink-dim">
+                <strong className="text-ink">
+                  Add {formatPrice(smallShortfall)} more to check out.
+                </strong>{" "}
+                Everything here is under ${SMALL_ITEM_UNDER}, and small items
+                cost us more to ship on their own than they sell for. Orders of
+                only small items need ${SMALL_ORDER_MINIMUM}; any one item at $
+                {SMALL_ITEM_UNDER} or more lifts the minimum.
+              </p>
+              <button
+                type="button"
+                disabled
+                className="btn btn-primary mt-3 w-full cursor-not-allowed opacity-50"
+              >
+                Checkout
+              </button>
+            </div>
+          ) : (
+            <Link href="/checkout" className="btn btn-primary mt-5 w-full">
+              Checkout
+            </Link>
+          )}
 
           <Link
             href="/products"
