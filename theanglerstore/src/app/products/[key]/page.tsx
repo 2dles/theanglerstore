@@ -553,7 +553,7 @@ export default async function ProductPage({
               Same product, {family.length} other{" "}
               {family.length === 1 ? "option" : "options"}.
             </p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {family.map((sib) => (
                 <li key={sib.key}>
                   <Link
@@ -585,7 +585,7 @@ export default async function ProductPage({
               Buy it as part of a set and the whole set is{" "}
               {Math.round(kits[0].discount * 100)}% off.
             </p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {kits.map((b) => (
                 <li key={b.id}>
                   <Link
