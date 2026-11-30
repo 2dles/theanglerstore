@@ -1,5 +1,6 @@
 import { brandOf, inStock, indexed } from "@/lib/products";
 import { mpnOf, upcOf } from "@/lib/supplier";
+import { FEED_IMAGES } from "@/lib/feed-images";
 
 /**
  * Google Merchant Center product feed (RSS 2.0 with the g: namespace).
@@ -19,6 +20,11 @@ import { mpnOf, upcOf } from "@/lib/supplier";
  * our generated text card, and Merchant Center rejects images with text
  * overlays. Nothing here invents a field: no ratings, no sale prices, no
  * category beyond the store's own.
+ *
+ * A few supplier photos break Google's image rules (a printed caption, or
+ * under 100 px on one side). For those the feed points at an edited copy in
+ * /public/feed-images; see src/lib/feed-images.ts for what was changed and
+ * why. The storefront itself keeps the supplier's photo.
  */
 export const dynamic = "force-static";
 
@@ -37,7 +43,10 @@ export function GET(): Response {
   const items = indexed()
     .filter((p) => p.image && p.price > 0)
     .map((p) => {
-      const image = p.image!.startsWith("http") ? p.image! : `${SITE}${p.image}`;
+      const fixed = FEED_IMAGES[p.key];
+      const src = fixed?.file ?? p.image!;
+      const image = src.startsWith("http") ? src : `${SITE}${src}`;
+      const description = fixed?.note ? `${p.blurb} ${fixed.note}` : p.blurb;
       const brand = brandOf(p);
       const gtin = upcOf(p.key);
       const mpn = mpnOf(p.key);
@@ -46,7 +55,7 @@ export function GET(): Response {
         "<item>",
         `<g:id>${x(p.key)}</g:id>`,
         `<title>${x(p.name.slice(0, 150))}</title>`,
-        `<description>${x(p.blurb.slice(0, 5000))}</description>`,
+        `<description>${x(description.slice(0, 5000))}</description>`,
         `<link>${SITE}/products/${x(p.key)}</link>`,
         `<g:image_link>${x(image)}</g:image_link>`,
         `<g:availability>${inStock(p) ? "in_stock" : "out_of_stock"}</g:availability>`,
