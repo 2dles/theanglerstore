@@ -25,8 +25,9 @@ export function Footer() {
               The<span className="text-gradient">Angler</span>Store
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-dim">
-              Surf and inshore tackle, chosen by people who fish the same beaches
-              you do. Sister site to USTideCharts.
+              Surf and inshore tackle from a one-person shop in Sebastopol,
+              California, shipped direct from US distributors. Sister site to
+              USTideCharts.
             </p>
             <a
               href={TIDE_FOOTER}

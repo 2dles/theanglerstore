@@ -120,7 +120,7 @@ export default function ShippingPage() {
         <p>
           <strong className="text-ink">Where you live decides where you land in
           that range,</strong> and it is not a small difference. Our
-          distributors are on the East Coast. If you are fishing the Atlantic or
+          distributors are in the eastern US. If you are fishing the Atlantic or
           the Gulf, your parcel has a short run and you should see the fast end.
           If you are on the West Coast, it crosses the country on the ground and
           you should plan on the slow end.

@@ -20,12 +20,9 @@ export default function ContactPage() {
           for orders, returns, shipping, and anything that has gone wrong.
         </p>
         <p>
-          <a href="mailto:gear@theanglerstore.com" className="text-tide hover:text-teal">
-            gear@theanglerstore.com
-          </a>{" "}
-          for what to buy, what to pair it with, and whether a product is
-          right for the water you fish. We would rather talk you out of the wrong purchase
-          than process the return.
+          The same address for what to buy, what to pair it with, and whether
+          a product is right for the water you fish. We would rather talk you
+          out of the wrong purchase than process the return.
         </p>
       </Section>
 
@@ -52,11 +49,16 @@ export default function ContactPage() {
           California seller&rsquo;s permit 215727328
         </p>
         <p>
+          We are a reseller: orders ship direct from our US distributors&rsquo;
+          warehouses, not from this address.{" "}
+          <a href="/about" className="text-tide hover:text-teal">How an order works</a>.
+        </p>
+        <p>
           <a href="tel:+17075087118" className="text-tide hover:text-teal">
             (707) 508-7118
           </a>{" "}
-          is one person and one phone. If it rings out, we are on the water or
-          in the post office queue; email gets a faster answer.
+          is one person and one phone. If it rings out, leave a message or
+          send an email; email gets the faster answer.
         </p>
       </Section>
 

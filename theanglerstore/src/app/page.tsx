@@ -42,10 +42,10 @@ export default function HomePage() {
                 <span className="text-gradient">tide you&rsquo;re about to fish</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-dim">
-                Surf and inshore tackle, picked for the West Coast and priced
-                honestly. Every product here is one we&rsquo;d put in our own
-                bag, and where we think something is a bad buy we say so on its
-                own page instead of quietly not selling it.
+                Surf and inshore tackle, picked for the West Coast and shipped
+                direct from two US wholesale distributors. Specs are the
+                manufacturer&rsquo;s own, and where we think something is a bad
+                buy we say so on its own page instead of quietly not selling it.
               </p>
 
               {/* Two destinations, not one. /products is 206 items deep, which

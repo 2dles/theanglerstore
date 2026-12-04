@@ -4,7 +4,7 @@ import { Prose, Section } from "@/components/Prose";
 export const metadata = {
   title: "About",
   description:
-    "TheAnglerStore is the gear half of a two-site project. USTideCharts tells you when to fish; we sell what you fish with.",
+    "TheAnglerStore is a one-person online tackle shop in Sebastopol, California. We resell gear from two US distributors, who ship your order direct from their warehouses.",
   alternates: { canonical: "/about" },
 };
 
@@ -40,14 +40,16 @@ export default function AboutPage() {
           can shop yours and ignore the rest.
         </p>
         <p>
-          Two rules govern the catalog. First, anything we call saltwater gear
-          has to meet salt-facing specs, sealed bearings, plated hooks,
-          anodized aluminum. Untreated hardware fails in one season, and we
-          will not sell it to you as something it isn&rsquo;t. Where a
-          manufacturer publishes no saltwater rating, the product page says so
-          and the item is tagged freshwater, however tempting it would be to
-          stay quiet about it. Second,
-          if we think a product is a bad buy, we say so on the page rather than
+          Every product page says whether the item suits salt water, fresh
+          water or both. Where the manufacturer states a rating, that is what
+          we use, and the spec table quotes it. Where they don&rsquo;t, we go
+          by what the product is: surf rods and circle hooks are salt gear;
+          line, tools and storage work in either. None of the reels we stock is
+          labelled saltwater, because none of their makers rates them for it,
+          and we won&rsquo;t imply a rating a manufacturer hasn&rsquo;t given.
+        </p>
+        <p>
+          If we think a product is a bad buy, we say so on the page rather than
           quietly leaving it out. Most of the small items here carry a note
           telling you <em>not</em> to buy them on their own, they cost nearly as
           much to ship as they do to make, and they only earn their price riding
@@ -60,13 +62,41 @@ export default function AboutPage() {
         </p>
       </Section>
 
-      <Section heading="Where we are going">
+      <Section heading="How an order actually works">
         <p>
-          Right now we source from established manufacturers and ship from their
-          warehouses. Over time the plan is to move the categories where it
-          matters most, braid, hooks, rig kits, and soft plastics, onto our own
-          specifications, so we control the hook plating and the color palette
-          rather than accepting whatever a generic supplier ships.
+          We are a reseller, not a manufacturer, and we don&rsquo;t keep a
+          warehouse. Everything here is bought from one of two US wholesale
+          distributors:{" "}
+          <strong className="text-ink">CWR Wholesale Distribution</strong>, a
+          marine distributor on the East Coast (braid, rod holders, nets,
+          tools, trolling gear, tackle storage), and{" "}
+          <strong className="text-ink">Burch Fishing Tackle</strong>, a tackle
+          wholesaler in Florence, Alabama (rods, reels, hooks, sinkers, line,
+          lures).
+        </p>
+        <p>
+          When you order, we buy the items from that distributor and they ship
+          the parcel straight from their warehouse to you. That is why delivery
+          is quoted as 3&ndash;10 business days, and why an order with items
+          from both distributors can arrive as two parcels. Product photographs
+          are the manufacturers&rsquo; own, supplied through the distributor,
+          and specifications come from the manufacturer. We set our own
+          prices; we don&rsquo;t claim they are the lowest anywhere.
+        </p>
+        <p>
+          Stock is checked against the distributors&rsquo; inventory files.
+          When a distributor runs out, the product page says so and checkout
+          won&rsquo;t take an order for it.
+        </p>
+      </Section>
+
+      <Section heading="Who runs it">
+        <p>
+          TheAnglerStore is <strong className="text-ink">Augustus Muse</strong>,
+          sole proprietor, trading under a fictitious business name filed in
+          Sonoma County, California, from Sebastopol, California. California
+          seller&rsquo;s permit 215727328. One person answers the email and the
+          phone: (707) 508-7118, help@theanglerstore.com.
         </p>
       </Section>
 

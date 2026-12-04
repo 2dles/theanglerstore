@@ -41,7 +41,7 @@ const siteJsonLd = {
       url: "https://theanglerstore.com",
       logo: "https://theanglerstore.com/icon.svg",
       description:
-        "Surf and inshore fishing tackle for US anglers. Sister site to USTideCharts.",
+        "One-person online fishing tackle shop in Sebastopol, California. Resells gear from two US wholesale distributors, which ship orders direct. Sister site to USTideCharts.",
       email: "help@theanglerstore.com",
       telephone: "+1-707-508-7118",
       founder: { "@type": "Person", name: "Augustus Muse" },
@@ -58,13 +58,6 @@ const siteJsonLd = {
           contactType: "customer support",
           email: "help@theanglerstore.com",
           telephone: "+1-707-508-7118",
-          areaServed: "US",
-          availableLanguage: "English",
-        },
-        {
-          "@type": "ContactPoint",
-          contactType: "sales",
-          email: "gear@theanglerstore.com",
           areaServed: "US",
           availableLanguage: "English",
         },

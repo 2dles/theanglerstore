@@ -94,7 +94,7 @@ export const SHIPPING_METHODS: ShippingMethod[] = [
     note:
       "Free over $" +
       FREE_SHIPPING_OVER +
-      ", and 3 to 7 business days to most of the country. The West Coast is the exception: our distributor is on the East Coast, so a parcel crossing the whole country can take up to 10. Fine if you are stocking up rather than fishing this weekend.",
+      ", and 3 to 7 business days to most of the country. The West Coast is the exception: our distributors are in the eastern US, so a parcel crossing the whole country can take up to 10. Fine if you are stocking up rather than fishing this weekend.",
   },
   {
     id: "standard",

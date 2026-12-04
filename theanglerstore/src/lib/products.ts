@@ -9164,7 +9164,7 @@ export const BUNDLES: readonly Bundle[] = [
     name: "The Surf Starter",
     tagline: "Everything to fish a beach, starting from nothing",
     blurb:
-      "A rod, a reel, line, hooks, weight and swivels. If you have never fished the surf and own none of it, this is the whole list. The 8 ft D-Wave is the one we hand people first: long enough to clear the shorebreak, short enough to cast all day without wrecking your shoulder. The line is 20 lb monofilament rather than braid, which is cheaper to lose while you learn, and the whole kit ships in one box from one warehouse.",
+      "A rod, a reel, line, hooks, weight and swivels. If you have never fished the surf and own none of it, this is the whole list. The 8 ft D-Wave is the one we'd start a beginner on: long enough to clear the shorebreak, short enough to cast all day without wrecking your shoulder. The line is 20 lb monofilament rather than braid, which is cheaper to lose while you learn, and the whole kit ships in one box from one warehouse.",
     keys: [
       "dwave-combo-8",
       "vicious-mono-20",
