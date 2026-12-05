@@ -10,7 +10,7 @@ export default function ContactPage() {
   return (
     <Prose
       title="Contact"
-      intro="Real replies from a small team, usually within one business day."
+      intro="Real replies from the person who runs the store, usually within one business day."
     >
       <Section heading="Email">
         <p>
