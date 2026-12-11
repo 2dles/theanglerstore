@@ -8099,7 +8099,7 @@ export const PRODUCTS: Product[] = [
     pairsWith: ["sinker-slide-boss", "circle-hook-7-0", "surf-rod"],
     whenToUse: "Wind, current, or a beach where lighter lead won't hold.",
     featured: false,
-    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482_f4945348-54f4-42c4-9ce6-799e678fdf7c.jpg",
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482_3959e838-c3df-43f0-9183-4949824ec05a.jpg",
     role: "anchor",
     shipsIn: STANDARD_SHIPS_IN,
   },
