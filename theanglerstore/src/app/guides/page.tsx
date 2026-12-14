@@ -5,7 +5,7 @@ import { GUIDES } from "@/lib/editorial";
 export const metadata = {
   title: { absolute: "Fishing Guides: Rigs, Tides & Technique | TheAnglerStore" },
   description:
-    "How to rig, when to fish, and what actually works on Northern California beaches and bays. Written by people who fish them.",
+    "How to rig, when to fish, and what actually works on Northern California beaches and bays. Written by someone who fishes them.",
   alternates: { canonical: "/guides" },
 };
 

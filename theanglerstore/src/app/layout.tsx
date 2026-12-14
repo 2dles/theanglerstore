@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | TheAnglerStore",
   },
   description:
-    "Surf and inshore fishing gear chosen by people who fish the same beaches you do. Rods, braid, rigs, lures, and the accessories that make a dawn session worth it.",
+    "Surf and inshore fishing gear from a one-person shop in Sebastopol, California, shipped direct from US distributors. Rods, line, rigs, lures and the accessories that go with them.",
   openGraph: {
     siteName: "TheAnglerStore",
     type: "website",
