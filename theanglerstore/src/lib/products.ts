@@ -487,7 +487,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     key: "bank-sinker-4oz",
-    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482_1cd56e4c-a1b5-44bd-a350-f5d380bc6e40.jpg",
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482_9d1585be-343a-4042-9dc5-e0cec293a288.jpg",
     name: "MO's Bank Sinkers — 4 oz, 20-Pack",
     category: "Terminal Tackle",
     price: 32.99,
