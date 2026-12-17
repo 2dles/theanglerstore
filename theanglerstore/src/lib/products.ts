@@ -455,7 +455,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     key: "bank-sinker-3oz",
-    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482.jpg",
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482_36bf38ed-97c1-4967-abb3-f44124185c39.jpg",
     name: "MO's Bank Sinkers — 3 oz, 26-Pack",
     category: "Terminal Tackle",
     price: 29.99,
@@ -519,7 +519,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     key: "bank-sinker-6oz",
-    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482.jpg",
+    image: "https://cdn.shopify.com/s/files/1/0033/5442/7456/files/27482_e7575bf4-6823-4426-a617-6127badf1cf6.jpg",
     name: "MO's Bank Sinkers — 6 oz, 13-Pack",
     category: "Terminal Tackle",
     price: 34.99,

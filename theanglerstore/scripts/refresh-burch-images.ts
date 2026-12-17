@@ -13,9 +13,16 @@
  *   npx tsx --conditions=react-server scripts/refresh-burch-images.ts
  *   npx tsx --conditions=react-server scripts/refresh-burch-images.ts --write
  *
+ * A status check alone is not enough. After Burch renames a file, some CDN
+ * edges keep serving the old URL for days, so it answers 200 here and 404 for
+ * a customer. So every listing is also compared with Burch's own product page:
+ * a URL that is no longer among that product's photographs counts as stale,
+ * whether or not it happened to load this time.
+ *
  * Without --write it prints a diff and changes nothing. With --write it edits
- * src/lib/products.ts in place, replacing only the exact dead URL strings, and
- * refuses if any of them is not found exactly once.
+ * src/lib/products.ts in place, touching only the image line inside each
+ * affected product's own entry (two listings can share one photograph), and
+ * refuses if it cannot find that line.
  *
  * It never touches prices. Where Burch's feed disagrees with our recorded
  * dealer cost it says so and leaves the number alone, because a cost change is
@@ -57,7 +64,7 @@ async function json(url: string): Promise<any> {
 }
 
 /** The current photograph for a SKU, straight from Burch. */
-async function resolve(sku: string): Promise<{ img: string; title: string; price: string } | null> {
+async function resolve(sku: string): Promise<{ img: string; all: string[]; title: string; price: string } | null> {
   const q = new URLSearchParams({
     q: sku,
     "resources[type]": "product",
@@ -70,7 +77,8 @@ async function resolve(sku: string): Promise<{ img: string; title: string; price
     if (!v) continue; // the search matched on words, not this SKU
     const img = p.images?.[0]?.src;
     if (!img) continue;
-    return { img: String(img).split("?")[0], title: p.title, price: String(v.price) };
+    const all = p.images.map((x: any) => String(x.src).split("?")[0]);
+    return { img: all[0], all, title: p.title, price: String(v.price) };
   }
   return null;
 }
@@ -90,33 +98,29 @@ async function main() {
     }
   });
 
-  const dead = checked.filter((c) => !c.ok);
-  if (dead.length === 0) {
-    console.log("Every Burch photograph loads. Nothing to do.");
-    return;
-  }
-
   const fixes: { key: string; old: string; next: string }[] = [];
   const unresolved: string[] = [];
 
-  for (const { p, status } of dead) {
-    const sku = supplierFor(p.key)?.sku;
-    if (!sku) {
-      unresolved.push(`${p.key}: no supplier row, cannot look it up`);
-      continue;
-    }
-    let found: Awaited<ReturnType<typeof resolve>> = null;
+  const looked = await pooled(checked, 4, async (c) => {
+    const sku = supplierFor(c.p.key)?.sku;
+    if (!sku) return { ...c, sku, found: null, err: "no supplier row, cannot look it up" };
     try {
-      found = await resolve(sku);
+      const found = await resolve(sku);
+      return { ...c, sku, found, err: found ? "" : "no Burch product carries this SKU any more" };
     } catch (e) {
-      unresolved.push(`${p.key} (${sku}): feed lookup failed, ${String(e)}`);
-      continue;
+      return { ...c, sku, found: null, err: `feed lookup failed, ${String(e)}` };
     }
+  });
+
+  for (const { p, ok, status, sku, found, err } of looked) {
     if (!found) {
-      unresolved.push(`${p.key} (${sku}): no Burch product carries this SKU any more`);
+      // A photograph that loads but cannot be looked up is worth a line, not a failure.
+      if (ok) console.log(`NOT COMPARED  ${p.key} (${sku ?? "no sku"}): ${err}`);
+      else unresolved.push(`${p.key} (${sku ?? "no sku"}): ${err}`);
       continue;
     }
-    console.log(`${p.key}  (${status})`);
+    if (ok && found.all.includes(p.image!.split("?")[0])) continue;
+    console.log(`${p.key}  (${ok ? `${status}, but no longer on Burch's page` : status})`);
     console.log(`  was  ${p.image}`);
     console.log(`  now  ${found.img}`);
     console.log(`  Burch: ${found.title}`);
@@ -139,12 +143,15 @@ async function main() {
 
   let src = readFileSync(PRODUCTS_TS, "utf8");
   for (const f of fixes) {
-    const n = src.split(f.old).length - 1;
-    if (n !== 1) {
-      console.error(`\nREFUSING TO WRITE: ${f.old} appears ${n} times, expected 1.`);
+    const start = src.indexOf(`key: "${f.key}"`);
+    const next = src.indexOf('\n    key: "', start + 1);
+    const end = next === -1 ? src.length : next;
+    const at = start === -1 ? -1 : src.indexOf(`image: "${f.old}"`, start);
+    if (at === -1 || at > end) {
+      console.error(`\nREFUSING TO WRITE: no image line for ${f.key} with ${f.old}.`);
       process.exit(1);
     }
-    src = src.replace(f.old, f.next);
+    src = src.slice(0, at) + `image: "${f.next}"` + src.slice(at + `image: "${f.old}"`.length);
   }
   writeFileSync(PRODUCTS_TS, src);
   console.log(`\nRepointed ${fixes.length} image URLs in ${PRODUCTS_TS}.`);
