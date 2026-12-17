@@ -36,21 +36,22 @@ export default function ContactPage() {
 
       <Section heading="Who you are dealing with">
         <p>
-          {/* City and state only, deliberately. The registered address is a
-              private residence; a sole proprietor's home address does not
-              belong on a public page that scrapers read. Swap in a PO box or a
-              registered agent's address here whenever there is one. */}
+          {/* Full address since 17 Dec 2026, the owner's decision: Google
+              Merchant Center expects the address on the site to match the one
+              in the account. If it changes, change it in three places: here,
+              the JSON-LD in layout.tsx, and Merchant Center > Business info. */}
           <strong className="text-ink">Augustus Muse</strong>, sole proprietor,
           trading as TheAnglerStore under a fictitious business name filed in
           Sonoma County, California.
           <br />
-          Sebastopol, California, United States
+          8892 Cider Springs Rd, Sebastopol, CA 95472, United States
           <br />
           California seller&rsquo;s permit 215727328
         </p>
         <p>
           We are a reseller: orders ship direct from our US distributors&rsquo;
-          warehouses, not from this address.{" "}
+          warehouses, not from this address. The store is online only, so
+          there is no shop to visit. For a return, email us first.{" "}
           <a href="/about" className="text-tide hover:text-teal">How an order works</a>.
         </p>
         <p>

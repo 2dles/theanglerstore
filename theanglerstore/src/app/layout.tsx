@@ -47,8 +47,10 @@ const siteJsonLd = {
       founder: { "@type": "Person", name: "Augustus Muse" },
       address: {
         "@type": "PostalAddress",
+        streetAddress: "8892 Cider Springs Rd",
         addressLocality: "Sebastopol",
         addressRegion: "CA",
+        postalCode: "95472",
         addressCountry: "US",
       },
       areaServed: { "@type": "Country", name: "United States" },
