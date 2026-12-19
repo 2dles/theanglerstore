@@ -64,7 +64,7 @@ async function json(url: string): Promise<any> {
 }
 
 /** The current photograph for a SKU, straight from Burch. */
-async function resolve(sku: string): Promise<{ img: string; all: string[]; title: string; price: string } | null> {
+async function resolve(sku: string): Promise<{ img: string | null; all: string[]; title: string; price: string } | null> {
   const q = new URLSearchParams({
     q: sku,
     "resources[type]": "product",
@@ -75,10 +75,10 @@ async function resolve(sku: string): Promise<{ img: string; all: string[]; title
     const p = (await json(`${BURCH}/products/${hit.handle}.json`))?.product;
     const v = p?.variants?.find((x: any) => (x.sku ?? "").trim() === sku);
     if (!v) continue; // the search matched on words, not this SKU
-    const img = p.images?.[0]?.src;
-    if (!img) continue;
-    const all = p.images.map((x: any) => String(x.src).split("?")[0]);
-    return { img: all[0], all, title: p.title, price: String(v.price) };
+    // The SKU can be on sale with no photograph at all (both Crossfire LT reels,
+    // Dec 2026). That is not the same as the SKU being gone, so report it apart.
+    const all = (p.images ?? []).map((x: any) => String(x.src).split("?")[0]);
+    return { img: all[0] ?? null, all, title: p.title, price: String(v.price) };
   }
   return null;
 }
@@ -117,6 +117,12 @@ async function main() {
       // A photograph that loads but cannot be looked up is worth a line, not a failure.
       if (ok) console.log(`NOT COMPARED  ${p.key} (${sku ?? "no sku"}): ${err}`);
       else unresolved.push(`${p.key} (${sku ?? "no sku"}): ${err}`);
+      continue;
+    }
+    if (!found.img) {
+      const line = `${p.key} (${sku}): Burch lists it at ${found.price} but shows no photograph now`;
+      if (ok) console.log(`NO PHOTO AT BURCH  ${line}; ours still loads`);
+      else unresolved.push(line);
       continue;
     }
     if (ok && found.all.includes(p.image!.split("?")[0])) continue;
